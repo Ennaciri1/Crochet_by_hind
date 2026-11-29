@@ -3,7 +3,7 @@
 import { addSubscriberToBrevo } from "@/lib/brevo";
 import { getPublicClient } from "@/lib/supabase/public";
 
-export type SubscribeState = { ok: boolean; message: string } | null;
+export type SubscribeState = { ok: boolean; message: string; newlySubscribed?: boolean } | null;
 
 /**
  * Hands the address to Brevo after it is safely stored in our own database.
@@ -55,5 +55,5 @@ export async function subscribe(_prev: SubscribeState, formData: FormData): Prom
   }
 
   await syncToBrevo(email, name);
-  return { ok: true, message: "You're in! New patterns will land in your inbox." };
+  return { ok: true, message: "You're in! New patterns will land in your inbox.", newlySubscribed: true };
 }

@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { subscribe, type SubscribeState } from "@/app/(site)/newsletter/actions";
+import { trackPinterestSignup } from "@/components/PinterestTag";
 
 /**
  * The email box at the bottom of every post.
@@ -10,6 +11,14 @@ import { subscribe, type SubscribeState } from "@/app/(site)/newsletter/actions"
  */
 export default function SubscribeForm({ source }: { source?: string }) {
   const [state, formAction, pending] = useActionState<SubscribeState, FormData>(subscribe, null);
+  const trackedSignup = useRef(false);
+
+  useEffect(() => {
+    if (state?.ok && state.newlySubscribed && !trackedSignup.current) {
+      trackPinterestSignup();
+      trackedSignup.current = true;
+    }
+  }, [state]);
 
   return (
     <section className="subscribe" aria-labelledby="subscribe-title">

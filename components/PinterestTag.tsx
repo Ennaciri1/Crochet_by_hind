@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 const TAG_ID = "2612776260596";
 
 type Pintrk = {
-  (...args: string[]): void;
-  queue: string[][];
+  (...args: unknown[]): void;
+  queue: unknown[][];
   version: string;
 };
 
@@ -17,7 +17,31 @@ declare global {
   }
 }
 
-/** Load the base tag once, then count each public route as a page visit. */
+function getPinterestTag(): Pintrk {
+  if (window.pintrk) return window.pintrk;
+
+  const pintrk = ((...args: unknown[]) => {
+    pintrk.queue.push(args);
+  }) as Pintrk;
+  pintrk.queue = [];
+  pintrk.version = "3.0";
+  window.pintrk = pintrk;
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://s.pinimg.com/ct/core.js";
+  document.head.appendChild(script);
+
+  pintrk("load", TAG_ID);
+  return pintrk;
+}
+
+/** Called only after the server confirms a new newsletter subscription. */
+export function trackPinterestSignup() {
+  getPinterestTag()("track", "signup", { lead_type: "Newsletter" });
+}
+
+/** Load the base tag once, then count each public route and article visit. */
 export default function PinterestTag() {
   const pathname = usePathname();
   const trackedPath = useRef<string | null>(null);
@@ -25,23 +49,11 @@ export default function PinterestTag() {
   useEffect(() => {
     if (trackedPath.current === pathname) return;
 
-    if (!window.pintrk) {
-      const pintrk = ((...args: string[]) => {
-        pintrk.queue.push(args);
-      }) as Pintrk;
-      pintrk.queue = [];
-      pintrk.version = "3.0";
-      window.pintrk = pintrk;
-
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = "https://s.pinimg.com/ct/core.js";
-      document.head.appendChild(script);
-
-      pintrk("load", TAG_ID);
+    const pintrk = getPinterestTag();
+    pintrk("page");
+    if (/^\/blog\/[^/]+$/.test(pathname)) {
+      pintrk("track", "pagevisit");
     }
-
-    window.pintrk("page");
     trackedPath.current = pathname;
   }, [pathname]);
 
