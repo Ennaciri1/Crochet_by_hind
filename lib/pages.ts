@@ -40,7 +40,7 @@ I love seeing what you make! Share your finished projects on [Pinterest](https:/
 - **Mailing list:** if you sign up through the form at the end of a pattern, we store the first name and email address you give us, together with the post you signed up from, so we can send you new patterns.
 - **Log data:** our hosting provider automatically records technical information such as your IP address, browser type and the pages you visit, for security and performance.
 - **Visitor statistics:** we count visits with Vercel Web Analytics to learn which patterns are popular. It uses no cookies and does not identify you: visits are counted anonymously, as totals by page, country, device and referring website.
-- **Cookies:** small files stored on your device by our advertising and measurement partners (see below).
+- **Cookies:** small files stored on your device, mostly by our advertising partner (see below).
 
 ## Advertising and Google AdSense cookies
 
@@ -51,10 +51,6 @@ Google's use of advertising cookies enables it and its partners to serve ads to 
 You may opt out of personalized advertising by visiting [Google Ads Settings](https://adssettings.google.com). Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting [www.aboutads.info](https://www.aboutads.info/choices/).
 
 To learn more, read [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
-
-## Pinterest Tag
-
-We use the Pinterest Tag to measure visits to our pages and understand how people reach our site from Pinterest. Pinterest may set or read cookies and receive information about pages you visit. We do not send your email address through this tag. Learn more in [Pinterest's Privacy Policy](https://policy.pinterest.com/privacy-policy).
 
 ## Visitors in the EEA, the UK and Switzerland
 
