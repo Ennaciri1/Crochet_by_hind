@@ -38,8 +38,11 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     // Lets browsers and feed readers find the RSS feed from any page.
     alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: site.name }] } },
-    // AdSense site verification: <meta name="google-adsense-account" content="ca-pub-...">
-    other: site.adsenseClient ? { "google-adsense-account": site.adsenseClient } : {},
+    other: {
+      "p:domain_verify": "9d92543e6afffe18b592ceddc4b4c42d",
+      // AdSense site verification: <meta name="google-adsense-account" content="ca-pub-...">
+      ...(site.adsenseClient ? { "google-adsense-account": site.adsenseClient } : {}),
+    },
   };
 }
 
