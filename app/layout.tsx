@@ -40,6 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: site.name }] } },
     other: {
       "p:domain_verify": "9d92543e6afffe18b592ceddc4b4c42d",
+      "facebook-domain-verification": "wvkirsvw2680w230yvoym0hx44n27e",
       // AdSense site verification: <meta name="google-adsense-account" content="ca-pub-...">
       ...(site.adsenseClient ? { "google-adsense-account": site.adsenseClient } : {}),
     },
