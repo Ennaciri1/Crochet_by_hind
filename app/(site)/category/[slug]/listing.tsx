@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import AdSlot from "@/components/AdSlot";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CategoryPills } from "@/components/CategoryNav";
 import Pagination from "@/components/Pagination";
 import { PostGrid } from "@/components/PostCard";
 import { categoryHeading, getCategories, getCategory } from "@/lib/categories";
 import { getPostsPage } from "@/lib/posts";
-import { getSiteSettings, siteOpenGraph } from "@/lib/site";
+import { siteOpenGraph } from "@/lib/site";
 
 /**
  * One category listing, shared by /category/[slug] (page 1) and
@@ -42,10 +41,9 @@ export async function categoryMetadata(slug: string, page: number): Promise<Meta
 }
 
 export default async function CategoryListing({ slug, page }: { slug: string; page: number }) {
-  const [category, categories, site] = await Promise.all([
+  const [category, categories] = await Promise.all([
     getCategory(slug),
     getCategories(),
-    getSiteSettings(),
   ]);
   if (!category) notFound();
 
@@ -65,12 +63,6 @@ export default async function CategoryListing({ slug, page }: { slug: string; pa
         <>
           <PostGrid posts={posts} />
           <Pagination page={page} totalPages={totalPages} basePath={`/category/${slug}`} />
-          <AdSlot
-            format="display"
-            client={site.adsEnabled ? site.adsenseClient : ""}
-            slotDisplay={site.adsenseSlotDisplay}
-            slotInArticle={site.adsenseSlotInArticle}
-          />
         </>
       ) : (
         <p className="empty">No patterns in this category yet. Come back soon!</p>

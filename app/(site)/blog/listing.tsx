@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import AdSlot from "@/components/AdSlot";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { CategoryPills } from "@/components/CategoryNav";
 import JsonLd from "@/components/JsonLd";
@@ -20,9 +19,9 @@ import { absoluteUrl, getSiteSettings, siteOpenGraph } from "@/lib/site";
  * category, and gives readers a "see everything" page.
  */
 
-const TITLE = "Free Crochet Patterns & Tutorials";
+const TITLE = "Crochet Patterns, Projects & Tutorials";
 const DESCRIPTION =
-  "Every free crochet pattern and tutorial on the blog, newest first: amigurumi, wearables, home decor and step-by-step lessons in US terms.";
+  "Browse free crochet patterns, step-by-step tutorials, project ideas and previews of printable PDF designs in US terms.";
 
 export async function blogMetadata(page: number): Promise<Metadata> {
   const title = page > 1 ? `${TITLE} — Page ${page}` : `Blog: ${TITLE}`;
@@ -84,12 +83,6 @@ export default async function BlogListing({ page }: { page: number }) {
         <>
           <PostGrid posts={posts} />
           <Pagination page={page} totalPages={totalPages} basePath="/blog" />
-          <AdSlot
-            format="display"
-            client={site.adsEnabled ? site.adsenseClient : ""}
-            slotDisplay={site.adsenseSlotDisplay}
-            slotInArticle={site.adsenseSlotInArticle}
-          />
         </>
       ) : (
         <p className="empty">No posts yet. Come back soon!</p>

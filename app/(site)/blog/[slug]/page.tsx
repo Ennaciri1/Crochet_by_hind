@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
+import AdSenseScript from "@/components/AdSenseScript";
 import AuthorBio from "@/components/AuthorBio";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CoverImage from "@/components/CoverImage";
@@ -68,11 +69,13 @@ export default async function PostPage({ params }: Props) {
 
   const [category, site] = await Promise.all([getCategory(post.category), getSiteSettings()]);
   const hasPattern = post.pattern.trim().length > 0;
+  const showAds = hasPattern || post.category === "tutorials";
+  const adClient = showAds && site.adsEnabled ? site.adsenseClient : "";
+  const hasProductListing = /^https:\/\/(?:www\.)?etsy\.com\/listing\//i.test(post.etsy_url || "");
   const toc = getToc(post.content);
   const { first, second } = renderArticleWithBreak(post.content);
   const minutes = readingTime(post.content, post.pattern);
   const related = await getRelatedPosts(post.category, post.id);
-  const etsyUrl = post.etsy_url || site.etsy;
   const url = absoluteUrl(`/blog/${post.slug}`);
   const image = post.cover_url ? absoluteUrl(post.cover_url) : undefined;
   const wasUpdated =
@@ -133,6 +136,8 @@ export default async function PostPage({ params }: Props) {
     : null;
 
   return (
+    <>
+    <AdSenseScript client={adClient} />
     <PostCommunity key={post.id} postId={post.id} title={post.title} url={url}>
     <article className="wrap" style={yarnVars(category?.color)}>
       <JsonLd data={article} />
@@ -166,6 +171,9 @@ export default async function PostPage({ params }: Props) {
         )}
         <h1>{post.title}</h1>
         {post.excerpt && <p className="post-summary">{post.excerpt}</p>}
+        {!hasPattern && hasProductListing && (
+          <p className="post-summary">Project preview: the complete stitch instructions are in the PDF listing linked below.</p>
+        )}
         <p className="post-meta">
           <span>
             By <strong>{site.author}</strong>
@@ -201,9 +209,11 @@ export default async function PostPage({ params }: Props) {
             ↓ Jump to pattern
           </a>
         )}
-        <a className="btn" href={etsyUrl} target="_blank" rel="noopener">
-          Get the ad-free PDF
-        </a>
+        {hasProductListing && (
+          <a className="btn" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
+            {hasPattern ? "Get the printable PDF" : "View the PDF pattern"}
+          </a>
+        )}
         <a className="btn" href={pinterestUrl} target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
             <path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.8 3.4-.3 1 .5 1.9 1.5 1.9 1.8 0 3.2-1.9 3.2-4.7 0-2.5-1.8-4.2-4.3-4.2-2.9 0-4.6 2.2-4.6 4.4 0 .9.3 1.8.8 2.3l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.3-.6-2.1-2.5-2.1-4 0-3.3 2.4-6.3 6.9-6.3 3.6 0 6.4 2.6 6.4 6 0 3.6-2.3 6.5-5.4 6.5-1.1 0-2.1-.6-2.4-1.2l-.7 2.5c-.2.9-.9 2.1-1.3 2.8A10 10 0 1 0 12 2z" />
@@ -247,12 +257,14 @@ export default async function PostPage({ params }: Props) {
         <div className="prose" dangerouslySetInnerHTML={{ __html: first }} />
         {second && (
           <>
-            <AdSlot
-              format="in-article"
-              client={site.adsEnabled ? site.adsenseClient : ""}
-              slotDisplay={site.adsenseSlotDisplay}
-              slotInArticle={site.adsenseSlotInArticle}
-            />
+            {adClient && (
+              <AdSlot
+                format="in-article"
+                client={adClient}
+                slotDisplay={site.adsenseSlotDisplay}
+                slotInArticle={site.adsenseSlotInArticle}
+              />
+            )}
             <div className="prose" dangerouslySetInnerHTML={{ __html: second }} />
           </>
         )}
@@ -260,26 +272,34 @@ export default async function PostPage({ params }: Props) {
         {/* 6. Pattern card (hidden for tutorials without instructions) */}
         {hasPattern && <PatternCard post={post} />}
 
-        {/* 7. Etsy box */}
-        <aside className="etsy-box">
-          <YarnBall color="var(--yarn-peach)" size={72} />
-          <div>
-            <h2>Prefer paper? Get the ad-free PDF</h2>
-            <p>A clean, printable version with no ads, larger charts and all the photos — and it supports more free patterns.</p>
-          </div>
-          <a className="btn btn-primary" href={etsyUrl} target="_blank" rel="noopener">
-            Get it on Etsy
-          </a>
-        </aside>
+        {/* 7. Link to the matching PDF only when this article has one. */}
+        {hasProductListing && (
+          <aside className="etsy-box">
+            <YarnBall color="var(--yarn-peach)" size={72} />
+            <div>
+              <h2>{hasPattern ? "Prefer a printable copy?" : "Looking for the complete pattern?"}</h2>
+              <p>
+                {hasPattern
+                  ? "The complete instructions are free above. The PDF is a printable copy to use away from the screen."
+                  : "This article is a project preview. The PDF listing has the complete stitch instructions and purchase details."}
+              </p>
+            </div>
+            <a className="btn btn-primary" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
+              View the PDF on Etsy
+            </a>
+          </aside>
+        )}
 
         <PinterestFollow url={site.pinterest} />
 
-        <AdSlot
-          format="display"
-          client={site.adsEnabled ? site.adsenseClient : ""}
-          slotDisplay={site.adsenseSlotDisplay}
-          slotInArticle={site.adsenseSlotInArticle}
-        />
+        {adClient && (
+          <AdSlot
+            format="display"
+            client={adClient}
+            slotDisplay={site.adsenseSlotDisplay}
+            slotInArticle={site.adsenseSlotInArticle}
+          />
+        )}
 
         {/* 8. FAQ accordion */}
         {post.faq.length > 0 && (
@@ -319,5 +339,6 @@ export default async function PostPage({ params }: Props) {
       <Lightbox />
     </article>
     </PostCommunity>
+    </>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AdSlot from "@/components/AdSlot";
+import AdSenseScript from "@/components/AdSenseScript";
 import { CategoryTiles } from "@/components/CategoryNav";
 import CoverImage from "@/components/CoverImage";
 import FourthwallProducts from "@/components/FourthwallProducts";
@@ -10,7 +11,7 @@ import YarnBall from "@/components/YarnBall";
 import { getCategories, getCategory, yarnVars } from "@/lib/categories";
 import { getFourthwallProducts } from "@/lib/fourthwall";
 import { QUALITY_COVER } from "@/lib/images";
-import { getPostsPage, POSTS_PER_PAGE } from "@/lib/posts";
+import { getPostsByCategory } from "@/lib/posts";
 import { organizationSchema } from "@/lib/schema";
 import { absoluteUrl, getSiteSettings, homeTitle, siteOpenGraph } from "@/lib/site";
 
@@ -30,18 +31,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  // One extra post: the newest is featured in the hero, the rest fill the grid.
-  const [{ posts }, categories, site, { products }] = await Promise.all([
-    getPostsPage({ page: 1, perPage: POSTS_PER_PAGE + 1 }),
+  // Lead with a complete free pattern. The latest post may be a PDF preview.
+  const [freePatterns, tutorials, categories, site, { products }] = await Promise.all([
+    getPostsByCategory("free-patterns", 7),
+    getPostsByCategory("tutorials", 6),
     getCategories(),
     getSiteSettings(),
     getFourthwallProducts(),
   ]);
-  const [newest, ...rest] = posts;
-  const newestCategory = newest ? await getCategory(newest.category) : undefined;
+  const [featured, ...moreFreePatterns] = freePatterns;
+  const featuredCategory = featured ? await getCategory(featured.category) : undefined;
 
   return (
     <>
+      <AdSenseScript client={site.adsEnabled ? site.adsenseClient : ""} />
       {/* Who publishes the site (logo, Etsy, Pinterest), then the WebSite with its
           SearchAction, which lets Google show a search box for the site. */}
       <JsonLd data={{ "@context": "https://schema.org", ...organizationSchema(site) }} />
@@ -83,18 +86,18 @@ export default async function HomePage() {
           </div>
 
           <div className="hero-art">
-            {/* Decorative yarn balls around the newest post */}
+            {/* Decorative yarn balls around a complete free pattern */}
             <YarnBall className="deco deco-1" color="var(--yarn-rose)" size={96} />
             <YarnBall className="deco deco-2" color="var(--yarn-butter)" size={74} />
             <YarnBall className="deco deco-3" color="var(--yarn-mint)" size={58} tail={false} />
             <YarnBall className="deco deco-4" color="var(--yarn-sky)" size={66} />
 
-            {newest ? (
-              <Link href={`/blog/${newest.slug}`} className="hero-feature" style={yarnVars(newestCategory?.color)}>
+            {featured ? (
+              <Link href={`/blog/${featured.slug}`} className="hero-feature" style={yarnVars(featuredCategory?.color)}>
                 <div className="media">
                   <CoverImage
-                    src={newest.cover_url}
-                    alt={newest.cover_alt || newest.title}
+                    src={featured.cover_url}
+                    alt={featured.cover_alt || featured.title}
                     /* The card is never wider than 340px, so neither is the file. */
                     sizes="(max-width: 879px) 320px, 340px"
                     quality={QUALITY_COVER}
@@ -102,8 +105,8 @@ export default async function HomePage() {
                   />
                 </div>
                 <div className="hero-feature-text">
-                  <span className="chip">New · {newestCategory?.name}</span>
-                  <h2>{newest.title}</h2>
+                  <span className="chip">Free pattern · {featuredCategory?.name}</span>
+                  <h2>{featured.title}</h2>
                 </div>
               </Link>
             ) : (
@@ -117,18 +120,24 @@ export default async function HomePage() {
         <CategoryTiles categories={categories} />
 
         <div className="section-head">
-          <h2>Latest patterns</h2>
-          <Link href="/blog">See all posts →</Link>
+          <h2>Free patterns with complete instructions</h2>
+          <Link href="/category/free-patterns">Browse all free patterns →</Link>
         </div>
 
-        {rest.length > 0 ? (
-          // The hero and the category tiles fill the first screen here, so no card
-          // photo is preloaded: it would compete with the hero photo.
-          <PostGrid posts={rest} eager={0} />
+        {moreFreePatterns.length > 0 ? (
+          <PostGrid posts={moreFreePatterns} eager={0} />
         ) : (
-          <p className="empty">
-            {newest ? "More patterns are on the hook. Come back soon!" : "No posts yet. Write your first one in /admin."}
-          </p>
+          <p className="empty">{featured ? "More free patterns are on the hook." : "No posts yet. Write your first one in /admin."}</p>
+        )}
+
+        {tutorials.length > 0 && (
+          <section aria-labelledby="tutorials-title">
+            <div className="section-head">
+              <h2 id="tutorials-title">Crochet tutorials and reference charts</h2>
+              <Link href="/category/tutorials">Browse all tutorials →</Link>
+            </div>
+            <PostGrid posts={tutorials} eager={0} />
+          </section>
         )}
 
         {products.length > 0 && (

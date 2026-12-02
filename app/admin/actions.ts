@@ -13,6 +13,7 @@ import {
   normalizeStatus,
   parsePublishDate,
   parseTags,
+  publicationIssue,
 } from "@/lib/post-fields";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { parseFaq } from "@/lib/utils";
@@ -77,7 +78,7 @@ export async function savePost(_prev: FormState, formData: FormData): Promise<Fo
   const publishedAtInput = text(formData, "published_at", 40);
 
   // Status and date
-  const status = intent === "publish" ? "published" : "draft";
+  const status: "published" | "draft" = intent === "publish" ? "published" : "draft";
   let published_at: string | null = publishedAtInput ? new Date(publishedAtInput).toISOString() : null;
   if (intent === "publish" && !published_at) published_at = new Date().toISOString();
 
@@ -116,6 +117,9 @@ export async function savePost(_prev: FormState, formData: FormData): Promise<Fo
     status,
     published_at,
   };
+
+  const issue = publicationIssue(post);
+  if (issue) return { error: issue };
 
   let postId = id;
   if (id) {
@@ -314,6 +318,12 @@ export async function importPosts(
       status,
       published_at,
     };
+
+    const issue = publicationIssue(post);
+    if (issue) {
+      results.push({ title, ok: false, kind: "failed", error: issue, slug, rowNumber });
+      continue;
+    }
 
     const { data, error } = await supabase.from("posts").insert(post).select("id").single();
     if (error) {

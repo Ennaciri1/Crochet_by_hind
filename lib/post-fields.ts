@@ -148,6 +148,28 @@ export function normalizeStatus(value: unknown): { value: "published" | "draft";
   return { value: "draft", recognised: false };
 }
 
+/** Catch unfinished copy before it reaches the public site. Editorial quality
+ * still needs human review; these are only objective publication mistakes. */
+export function publicationIssue(post: {
+  status: "published" | "draft";
+  category: string;
+  content: string;
+  pattern: string;
+}): string | null {
+  if (post.status !== "published") return null;
+  if (post.category === "free-patterns" && !post.pattern.trim()) {
+    return "A Free patterns post needs the complete instructions in the Pattern field before publishing.";
+  }
+  if (
+    /draft source check|confirm before publishing|check the final edition before publication|needing confirmation|review outstanding notes|has not been physically test(?:ed|-knit)/i.test(
+      post.content
+    )
+  ) {
+    return "This article still contains an unresolved draft or testing note. Verify the design and remove the note before publishing.";
+  }
+  return null;
+}
+
 /** Excel day number (1900 system) → milliseconds. */
 function fromExcelSerial(serial: number) {
   return Math.round((serial - 25569) * 86400 * 1000);

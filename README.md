@@ -178,7 +178,9 @@ Dans **Admin → Comments**, validez les commentaires en attente, masquez les me
 
 ## 6. Google AdSense
 
-> Conseil : publiez au moins **15 à 20 articles** de qualité, avec vos propres photos, avant de postuler.
+> Conseil : Google ne fixe pas de nombre magique d'articles. Publiez des patrons complets et vérifiés,
+> des tutoriels utiles et des photos de vos propres réalisations. Retirez les brouillons et les pages
+> qui se limitent à renvoyer vers une fiche produit.
 > Les pages About, Contact, Privacy Policy, Terms et Disclaimer sont déjà prêtes.
 
 1. Allez sur [adsense.google.com](https://adsense.google.com) → inscrivez-vous avec l'adresse de votre site.
@@ -186,7 +188,7 @@ Dans **Admin → Comments**, validez les commentaires en attente, masquez les me
 3. Sur Vercel, ajoutez la variable `NEXT_PUBLIC_ADSENSE_CLIENT=ca-pub-1234567890123456` → **Redeploy**.
    Cela ajoute automatiquement :
    - la balise `<meta name="google-adsense-account">` (validation du site) ;
-   - le script AdSense sur les pages publiques (jamais dans l'admin) ;
+   - le script AdSense sur l'accueil et les articles instructifs complets (jamais dans l'admin ni sur les aperçus PDF) ;
    - le fichier [`/ads.txt`](http://localhost:3000/ads.txt) avec votre ID.
 4. Dans AdSense, cliquez **Valider** / **Demander un examen**. L'examen prend de quelques jours à quelques semaines.
 5. **Une fois accepté**, créez deux blocs d'annonces : **Annonces** → **Par bloc d'annonces** :
@@ -201,8 +203,8 @@ Dans **Admin → Comments**, validez les commentaires en attente, masquez les me
    de consentement aux visiteurs européens. (Faites de même pour **Réglementations des États américains** si proposé.)
 7. Vérifiez `https://votre-site.com/ads.txt` : vous devez voir `google.com, pub-..., DIRECT, f08c47fec0942fa0`.
 
-Où sont les pubs ? Une sur l'accueil, une au milieu de chaque article (insérée automatiquement entre deux
-paragraphes), une après la boîte Etsy, et une dans les catégories longues. Toutes portent l'étiquette « Advertisement ».
+Où sont les pubs ? Une sur l'accueil et jusqu'à deux dans les patrons complets ou les tutoriels.
+Les pages d'aperçu PDF et les listes de catégories n'ont pas de bloc publicitaire. Tous les blocs portent l'étiquette « Advertisement ».
 Elles ne sont **jamais** imprimées avec le bouton « Print pattern ».
 
 ---
@@ -220,17 +222,17 @@ Dans `/admin` → **+ New post**. Le formulaire est pré-rempli avec un modèle 
 - [ ] **Photo de couverture verticale 4:5** (ex. 1000 × 1250 px), lumineuse, avec l'ouvrage bien visible :
       c'est elle qui sera épinglée sur Pinterest. Fichier de moins de 1 Mo si possible (compressez avec squoosh.app).
 - [ ] **Texte alternatif** (alt) de la photo : décrivez ce qu'on voit, en anglais.
-- [ ] **Article** : une introduction courte, puis des intertitres `## ...` (ils créent la table des matières).
-      Au moins 4 paragraphes (la pub du milieu a besoin de place), 2 à 5 photos d'étapes avec **+ Add photos**.
+- [ ] **Article** : expliquez ce que vous avez réellement réalisé, les choix de laine et de crochet,
+      les difficultés rencontrées et les solutions. Ajoutez des intertitres `## ...` et vos photos d'étapes avec **+ Add photos**.
 - [ ] **Fiche patron** : niveau, laine, crochet, échantillon (gauge), taille finale, temps, matériel (un par ligne),
       abréviations US, et instructions **un rang par paragraphe** : `**Rnd 1:** ... *(6 sts)*`.
       Pour un tutoriel sans patron, laissez **Instructions** vide : la fiche est masquée.
 - [ ] **FAQ** : 3 à 5 vraies questions (« Can I use acrylic yarn? »), au format `Q: ...` / `A: ...`,
       séparées par une ligne vide. Elles peuvent apparaître directement dans Google.
 - [ ] **Catégorie** et **tags** (séparés par des virgules).
-- [ ] **Lien Etsy** vers la fiche PDF de ce patron (sinon, le lien va vers votre boutique).
+- [ ] **Lien Etsy** vers la fiche PDF exacte de ce patron, si elle existe. Sinon, laissez ce champ vide.
 - [ ] **SEO title** (60 caractères max) et **SEO description** (140 à 160 caractères, le compteur vous aide).
-- [ ] Vérifiez l'onglet **Preview**, puis **Publish**.
+- [ ] Vérifiez l'onglet **Preview** et supprimez toute note de brouillon ou de vérification en attente, puis **Publish**.
 
 **Programmer un article** : choisissez une date future dans **Publish date**, puis **Schedule**.
 L'article apparaît tout seul (dans les 5 minutes suivant l'heure choisie).
