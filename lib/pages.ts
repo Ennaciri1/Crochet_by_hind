@@ -10,13 +10,13 @@ const fallbackPages: Record<StaticPageSlug, StaticPageContent> = {
   about: {
     slug: "about",
     title: "About",
-    content: `Hi, I'm The Designer — the hands behind My Crochet Blog.
+    content: `Hi, I'm Henouda — the hands behind Crochet Henouda.
 
-I design crochet patterns that are calm to make and lovely to use: soft amigurumi friends, warm wearables and simple pieces for the home. Every pattern on this site is written in **US crochet terms**, tested, and photographed step by step.
+I design crochet patterns that are calm to make and lovely to use: soft amigurumi friends, warm wearables and simple pieces for the home. The free patterns on this site are written in **US crochet terms** with step-by-step instructions.
 
 ## Why the patterns are free
 
-I believe everyone should be able to learn to crochet. The patterns on this blog are free to read, and the site is supported by ads. If you would rather have a clean, printable copy without ads, you can buy the PDF version in my [Etsy shop](https://www.etsy.com). Every purchase helps me publish more free patterns.
+I believe everyone should be able to learn to crochet. Many patterns on this blog are free to read. Some designs are available as PDFs in my [Etsy shop](https://www.etsy.com/shop/CrochetByHind). Every purchase helps me publish more free patterns.
 
 ## What you will find here
 
@@ -26,13 +26,13 @@ I believe everyone should be able to learn to crochet. The patterns on this blog
 
 ## Say hello
 
-I love seeing what you make! Share your finished projects on [Pinterest](https://www.pinterest.com) or send me a note through the [contact page](/contact).
+I love seeing what you make! Share your finished projects on [Pinterest](https://www.pinterest.com/crochetbyhenouda/) or send me a note through the [contact page](/contact).
 `,
   },
   "privacy-policy": {
     slug: "privacy-policy",
     title: "Privacy Policy",
-    content: `This Privacy Policy explains what information My Crochet Blog ("we", "us") collects when you visit the site, how it is used, and the choices you have.
+    content: `This Privacy Policy explains what information Crochet Henouda ("we", "us") collects when you visit the site, how it is used, and the choices you have.
 
 ## Information we collect
 
@@ -81,7 +81,7 @@ Their servers may be located outside your own country, including in the United S
 
 ## Data retention and your rights
 
-Contact messages are deleted once they are no longer needed. You can ask us at any time to access, correct or delete the personal data we hold about you by writing to [hello@example.com](mailto:hello@example.com). Depending on where you live (for example under the GDPR or the CCPA), you may have additional rights, including the right to complain to a data protection authority.
+Contact messages are deleted once they are no longer needed. You can ask us at any time to access, correct or delete the personal data we hold about you by writing to [crochetbyhind1980@gmail.com](mailto:crochetbyhind1980@gmail.com). Depending on where you live (for example under the GDPR or the CCPA), you may have additional rights, including the right to complain to a data protection authority.
 
 ## Comments and likes
 
@@ -103,13 +103,13 @@ We may update this policy from time to time. The date at the top of this page sh
   terms: {
     slug: "terms",
     title: "Terms of Use",
-    content: `By using My Crochet Blog, you agree to these terms. If you do not agree, please do not use the site.
+    content: `By using Crochet Henouda, you agree to these terms. If you do not agree, please do not use the site.
 
 ## Copyright of patterns and photos
 
-All patterns, text and photos on this site are © The Designer and protected by copyright. The patterns are free to read and to use for your own crocheting.
+All patterns, text and photos on this site are © Henouda and protected by copyright. Free patterns are available to read and use for your own crocheting.
 
-- **You may** make items from the patterns for yourself, as gifts, for charity, or to sell in small quantities. Please credit My Crochet Blog with a link when you sell or share them.
+- **You may** make items from the patterns for yourself, as gifts, for charity, or to sell in small quantities. Please credit Crochet Henouda with a link when you sell or share them.
 - **You may not** copy, translate, republish, share or sell the pattern text or photos, in whole or in part, online or in print. Sharing a link to the post is always welcome.
 
 ## Pinterest and social media
@@ -118,15 +118,15 @@ You are welcome to pin our photos with the "Save to Pinterest" button, or share 
 
 ## Purchases
 
-PDF patterns are sold through [Etsy](https://www.etsy.com). Etsy's terms and refund policies apply to those purchases.
+PDF patterns are sold through [Etsy](https://www.etsy.com/shop/CrochetByHind). Etsy's terms and refund policies apply to those purchases.
 
 ## No warranty
 
-Patterns are tested carefully, but mistakes can happen and results depend on your yarn, hook and tension. The site is provided "as is", without warranties of any kind. See our [Disclaimer](/disclaimer).
+We aim to make the instructions clear, but mistakes can happen and results depend on your yarn, hook and tension. The site is provided "as is", without warranties of any kind. See our [Disclaimer](/disclaimer).
 
 ## Limitation of liability
 
-To the extent permitted by law, The Designer is not liable for any damage resulting from the use of this site or its patterns.
+To the extent permitted by law, Henouda is not liable for any damage resulting from the use of this site or its patterns.
 
 ## Changes
 
@@ -138,11 +138,11 @@ We may update these terms at any time. Continued use of the site means you accep
     title: "Disclaimer",
     content: `## Advertising
 
-My Crochet Blog is supported by advertising. Ads are served by Google AdSense and are clearly labelled "Advertisement". We do not choose the individual ads you see, and showing an ad does not mean we endorse the product. Read our [Privacy Policy](/privacy-policy) to learn how ad cookies work.
+Crochet Henouda may display advertising through Google AdSense. Ad units placed by this site are labelled "Advertisement". We do not choose the individual ads you see, and showing an ad does not mean we endorse the product. Read our [Privacy Policy](/privacy-policy) to learn how ad cookies work.
 
 ## Our own products
 
-Some links point to our own [Etsy shop](https://www.etsy.com), where we sell ad-free PDF versions of our patterns. If a post ever contains an affiliate link, it will be mentioned in that post.
+Some links point to our own [Etsy shop](https://www.etsy.com/shop/CrochetByHind), where we sell PDF versions of our patterns. If a post ever contains an affiliate link, it will be mentioned in that post.
 
 ## Safety: toys and items for babies
 
@@ -152,7 +152,7 @@ Never leave a baby unattended with a toy, and do not put crocheted toys, blanket
 
 ## Accuracy
 
-Patterns are tested, but errors can still happen, and your finished size may differ depending on yarn, hook and tension. If you find a mistake, please [tell us](/contact) so we can fix it.
+Pattern instructions may contain errors, and your finished size may differ depending on yarn, hook and tension. If you find a mistake, please [tell us](/contact) so we can fix it.
 `,
   },
 };
