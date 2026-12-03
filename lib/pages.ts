@@ -40,11 +40,11 @@ I love seeing what you make! Share your finished projects on [Pinterest](https:/
 - **Mailing list:** if you sign up through the form at the end of a pattern, we store the first name and email address you give us, together with the post you signed up from, so we can send you new patterns.
 - **Log data:** our hosting provider automatically records technical information such as your IP address, browser type and the pages you visit, for security and performance.
 - **Visitor statistics:** we count visits with Vercel Web Analytics to learn which patterns are popular. It uses no cookies and does not identify you: visits are counted anonymously, as totals by page, country, device and referring website.
-- **Cookies:** small files stored on your device by our advertising and measurement partners (see below).
+- **Cookies:** small files that may be stored on your device by our advertising partner if ads are enabled (see below).
 
 ## Advertising and Google AdSense cookies
 
-We use Google AdSense to show ads on this site. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.
+This site may display Google AdSense ads after it is approved. If ads are enabled, third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites.
 
 Google's use of advertising cookies enables it and its partners to serve ads to our users based on their visit to this site and/or other sites on the Internet.
 
@@ -52,13 +52,9 @@ You may opt out of personalized advertising by visiting [Google Ads Settings](ht
 
 To learn more, read [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
 
-## Pinterest Tag
-
-We use the Pinterest Tag to measure visits to our pages and understand how people reach our site from Pinterest. Pinterest may set or read cookies and receive information about pages you visit. We do not send your email address through this tag. Learn more in [Pinterest's Privacy Policy](https://policy.pinterest.com/privacy-policy).
-
 ## Visitors in the EEA, the UK and Switzerland
 
-If you visit from the European Economic Area, the United Kingdom or Switzerland, we ask for your consent before personalized ads and non-essential cookies are used, through a consent message provided by Google (a certified consent management platform). You can change or withdraw your consent at any time using the privacy settings link shown by that message. If you do not consent, you may still see non-personalized ads.
+If personalized ads are served to visitors in the European Economic Area, the United Kingdom or Switzerland, we will use a Google-certified consent management platform. Any consent message will explain your choices and how to change or withdraw them. If you do not consent, you may still see non-personalized ads.
 
 ## How we use your information
 

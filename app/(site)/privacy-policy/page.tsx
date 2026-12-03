@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
   return {
     title: "Privacy Policy",
-    description: `How ${site.name} collects, uses and protects your data, including cookies used by Google AdSense and Pinterest.`,
+    description: `How ${site.name} collects, uses and protects your data, including cookies that may be used by Google AdSense.`,
     alternates: { canonical: "/privacy-policy" },
   };
 }
@@ -21,17 +21,6 @@ export default async function PrivacyPage() {
   return (
     <StaticPage title={page.title} path="/privacy-policy">
       <div dangerouslySetInnerHTML={{ __html: renderMarkdown(page.content) }} />
-      {!/Pinterest Tag/i.test(page.content) && (
-        <section aria-labelledby="pinterest-tag-privacy">
-          <h2 id="pinterest-tag-privacy">Pinterest Tag</h2>
-          <p>
-            We use the Pinterest Tag to measure visits to our pages and understand how people reach our site from
-            Pinterest. Pinterest may set or read cookies and receive information about pages you visit. We do not send
-            your email address through this tag. Learn more in{" "}
-            <a href="https://policy.pinterest.com/privacy-policy">Pinterest&apos;s Privacy Policy</a>.
-          </p>
-        </section>
-      )}
     </StaticPage>
   );
 }
