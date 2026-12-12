@@ -466,6 +466,11 @@ export default function PostEditor({
               <input id="etsy_url" name="etsy_url" type="url" defaultValue={post?.etsy_url ?? ""} placeholder="https://www.etsy.com/listing/..." />
               <p className="hint">Empty = link to your shop.</p>
             </div>
+            <div className="field">
+              <label htmlFor="shop_url">Fourthwall product link</label>
+              <input id="shop_url" name="shop_url" type="url" defaultValue={post?.shop_url ?? ""} placeholder="https://crochet-by-hind-shop.fourthwall.com/products/..." />
+              <p className="hint">The product page of this pattern's PDF. Readers get a "Buy the PDF" button with the price. Leave empty if it is not on Fourthwall.</p>
+            </div>
           </section>
 
           <section className="panel">

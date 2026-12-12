@@ -136,6 +136,8 @@ for (const [i, row] of posts.entries()) {
         .map((f) => ({ q: str(f?.q), a: str(f?.a) }))
         .filter((f) => f.q && f.a),
       etsy_url: str(row.etsy_url),
+      // Only sent when filled, so imports keep working before supabase/add-shop-url.sql has run.
+      ...(str(row.shop_url) ? { shop_url: str(row.shop_url) } : {}),
       seo_title: str(row.seo_title),
       seo_description: str(row.seo_description),
       status,

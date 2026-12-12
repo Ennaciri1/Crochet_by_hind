@@ -12,7 +12,7 @@ import YarnBall from "@/components/YarnBall";
 import { getCategories, getCategory, yarnVars } from "@/lib/categories";
 import { getFourthwallProducts } from "@/lib/fourthwall";
 import { QUALITY_COVER } from "@/lib/images";
-import { getPdfPatternPosts, getPostsByCategory } from "@/lib/posts";
+import { getPdfPatternPosts, getPostsByCategory, getShopPreviewLinks } from "@/lib/posts";
 import { organizationSchema } from "@/lib/schema";
 import { absoluteUrl, getSiteSettings, homeTitle, siteOpenGraph } from "@/lib/site";
 
@@ -33,13 +33,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   // Lead with a complete free pattern. The latest post may be a PDF preview.
-  const [freePatterns, pdfPatterns, tutorials, categories, site, { products }] = await Promise.all([
+  const [freePatterns, pdfPatterns, tutorials, categories, site, { products }, previews] = await Promise.all([
     getPostsByCategory("free-patterns", 7),
     getPdfPatternPosts(6),
     getPostsByCategory("tutorials", 6),
     getCategories(),
     getSiteSettings(),
     getFourthwallProducts(),
+    getShopPreviewLinks(),
   ]);
   const [featured, ...moreFreePatterns] = freePatterns;
   const featuredCategory = featured ? await getCategory(featured.category) : undefined;
@@ -169,7 +170,7 @@ export default async function HomePage() {
               <h2 id="shop-preview-title">From the shop</h2>
               <Link href="/shop">See all products</Link>
             </div>
-            <FourthwallProducts products={products.slice(0, 3)} />
+            <FourthwallProducts products={products.slice(0, 3)} previews={previews} />
           </section>
         )}
 

@@ -20,6 +20,8 @@ export type Post = {
   pattern: string;
   faq: FaqItem[];
   etsy_url: string;
+  /** Fourthwall product page for this pattern's PDF. Missing until supabase/add-shop-url.sql has run. */
+  shop_url?: string;
   seo_title: string;
   seo_description: string;
   status: "draft" | "published";

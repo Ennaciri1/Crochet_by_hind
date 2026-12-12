@@ -112,23 +112,53 @@ export async function savePost(_prev: FormState, formData: FormData): Promise<Fo
     pattern: text(formData, "pattern", 100000),
     faq: parseFaq(text(formData, "faq", 20000)),
     etsy_url: text(formData, "etsy_url", 1000),
+    shop_url: text(formData, "shop_url", 500),
     seo_title: text(formData, "seo_title", 120),
     seo_description: text(formData, "seo_description", 300),
     status,
     published_at,
   };
 
+  if (post.shop_url && !/^https:\/\/[a-z0-9-]+\.fourthwall\.com\/products\/[a-z0-9-]+\/?$/.test(post.shop_url)) {
+    return {
+      error:
+        "The Fourthwall link must be a product page, like https://crochet-by-hind-shop.fourthwall.com/products/your-pattern. Open the product in your shop and copy the address bar.",
+    };
+  }
+
   const issue = publicationIssue(post);
   if (issue) return { error: issue };
 
+  // Before supabase/add-shop-url.sql has run, the posts table has no shop_url column and
+  // the API rejects the whole save (PGRST204). Save everything else rather than nothing.
+  const missingShopColumn = (e: { code?: string; message?: string } | null) =>
+    e?.code === "PGRST204" && /shop_url/.test(e.message ?? "");
+  const { shop_url, ...withoutShop } = post;
+  let shopSkipped = false;
+
   let postId = id;
   if (id) {
-    const { error } = await supabase.from("posts").update(post).eq("id", id);
+    let { error } = await supabase.from("posts").update(post).eq("id", id);
+    if (missingShopColumn(error)) {
+      shopSkipped = true;
+      ({ error } = await supabase.from("posts").update(withoutShop).eq("id", id));
+    }
     if (error) return { error: friendlyError(error.code, error.message) };
   } else {
-    const { data, error } = await supabase.from("posts").insert(post).select("id").single();
-    if (error) return { error: friendlyError(error.code, error.message) };
+    let { data, error } = await supabase.from("posts").insert(post).select("id").single();
+    if (missingShopColumn(error)) {
+      shopSkipped = true;
+      ({ data, error } = await supabase.from("posts").insert(withoutShop).select("id").single());
+    }
+    if (error || !data) return { error: friendlyError(error?.code, error?.message ?? "unknown error") };
     postId = data.id;
+  }
+  if (shopSkipped && shop_url) {
+    refreshPublicPages();
+    return {
+      error:
+        "The post was saved, but not the Fourthwall link: the database needs a one-time update first. In Supabase → SQL Editor, run the file supabase/add-shop-url.sql, then save this post again.",
+    };
   }
 
   refreshPublicPages();
