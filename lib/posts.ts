@@ -39,6 +39,23 @@ export async function getPostsByCategory(category: string, limit = 48): Promise<
   return (data as unknown as PostSummary[]) ?? [];
 }
 
+/**
+ * Previews of paid PDF patterns: posts that link to one Etsy listing and carry
+ * no free instructions. The home page shows them in their own clearly labelled
+ * section so nobody mistakes a paid pattern for a free one.
+ */
+export async function getPdfPatternPosts(limit = 6): Promise<PostSummary[]> {
+  const query = publishedQuery(SUMMARY_FIELDS);
+  if (!query) return [];
+  const { data, error } = await query
+    .like("etsy_url", "https://www.etsy.com/listing/%")
+    .eq("pattern", "")
+    .order("published_at", { ascending: false })
+    .limit(limit);
+  if (error) console.error("getPdfPatternPosts:", error.message);
+  return (data as unknown as PostSummary[]) ?? [];
+}
+
 /** How many cards one listing page shows. A multiple of 6 fills 1, 2 and 3 columns evenly. */
 export const POSTS_PER_PAGE = 12;
 

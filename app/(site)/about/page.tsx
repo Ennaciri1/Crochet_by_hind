@@ -10,8 +10,9 @@ export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
   return {
-    title: "About",
-    description: `Meet ${site.author}, the crochet designer behind ${site.name}.`,
+    // Names the designer and what the site offers, so a brand search ("Henouda crochet") finds this page.
+    title: `About ${site.author}, Crochet Designer`,
+    description: `Meet ${site.author}, the crochet designer behind ${site.name}: free crochet patterns in US terms, beginner tutorials and printable PDF patterns on Etsy.`,
     alternates: { canonical: "/about" },
   };
 }

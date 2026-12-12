@@ -7,11 +7,12 @@ import CoverImage from "@/components/CoverImage";
 import FourthwallProducts from "@/components/FourthwallProducts";
 import JsonLd from "@/components/JsonLd";
 import { PostGrid } from "@/components/PostCard";
+import HomeAboutAndFaq from "@/components/HomeAboutAndFaq";
 import YarnBall from "@/components/YarnBall";
 import { getCategories, getCategory, yarnVars } from "@/lib/categories";
 import { getFourthwallProducts } from "@/lib/fourthwall";
 import { QUALITY_COVER } from "@/lib/images";
-import { getPostsByCategory } from "@/lib/posts";
+import { getPdfPatternPosts, getPostsByCategory } from "@/lib/posts";
 import { organizationSchema } from "@/lib/schema";
 import { absoluteUrl, getSiteSettings, homeTitle, siteOpenGraph } from "@/lib/site";
 
@@ -32,8 +33,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function HomePage() {
   // Lead with a complete free pattern. The latest post may be a PDF preview.
-  const [freePatterns, tutorials, categories, site, { products }] = await Promise.all([
+  const [freePatterns, pdfPatterns, tutorials, categories, site, { products }] = await Promise.all([
     getPostsByCategory("free-patterns", 7),
+    getPdfPatternPosts(6),
     getPostsByCategory("tutorials", 6),
     getCategories(),
     getSiteSettings(),
@@ -120,7 +122,7 @@ export default async function HomePage() {
         <CategoryTiles categories={categories} />
 
         <div className="section-head">
-          <h2>Free patterns with complete instructions</h2>
+          <h2>Free crochet patterns with complete instructions</h2>
           <Link href="/category/free-patterns">Browse all free patterns →</Link>
         </div>
 
@@ -130,15 +132,36 @@ export default async function HomePage() {
           <p className="empty">{featured ? "More free patterns are on the hook." : "No posts yet. Write your first one in /admin."}</p>
         )}
 
+        {/* Paid patterns get their own labelled section, so a reader always knows
+            which projects are free to read and which are PDFs sold on Etsy. Before
+            this, amigurumi and home decor previews had no link from the home page. */}
+        {pdfPatterns.length > 0 && (
+          <section aria-labelledby="pdf-patterns-title" id="pdf-patterns">
+            <div className="section-head">
+              <h2 id="pdf-patterns-title">Printable PDF crochet patterns</h2>
+              <a href={site.etsy} target="_blank" rel="noopener">
+                Visit the Etsy shop →
+              </a>
+            </div>
+            <p className="section-lede">
+              Amigurumi, Christmas decor and wearables with full instructions in a paid digital PDF. Each preview shows
+              the project, yarn and hook first; the pattern itself is a download from Etsy, not a finished item.
+            </p>
+            <PostGrid posts={pdfPatterns} eager={0} />
+          </section>
+        )}
+
         {tutorials.length > 0 && (
           <section aria-labelledby="tutorials-title">
             <div className="section-head">
-              <h2 id="tutorials-title">Crochet tutorials and reference charts</h2>
+              <h2 id="tutorials-title">Crochet tutorials for beginners</h2>
               <Link href="/category/tutorials">Browse all tutorials →</Link>
             </div>
             <PostGrid posts={tutorials} eager={0} />
           </section>
         )}
+
+        <HomeAboutAndFaq siteName={site.name} author={site.author} />
 
         {products.length > 0 && (
           <section aria-labelledby="shop-preview-title">
