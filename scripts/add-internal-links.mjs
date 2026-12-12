@@ -17,7 +17,9 @@ import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 
 const APPLY = process.argv.includes("--apply");
-const entries = JSON.parse(readFileSync(new URL("../docs/seo/internal-links.json", import.meta.url), "utf8"));
+// Another list: node --env-file=.env.local scripts/add-internal-links.mjs docs/seo/fourthwall-content-links.json
+const listFile = process.argv.slice(2).find((a) => a.endsWith(".json")) ?? "docs/seo/internal-links.json";
+const entries = JSON.parse(readFileSync(new URL(`../${listFile}`, import.meta.url), "utf8"));
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !key) {

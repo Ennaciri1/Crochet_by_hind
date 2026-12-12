@@ -124,6 +124,16 @@ export function isFourthwallProductUrl(url: string | null | undefined): url is s
   return Boolean(shop && url && new RegExp(`^${shop.replace(/\./g, "\\.")}/products/[a-z0-9-]+/?$`).test(url.trim()));
 }
 
+/**
+ * Every link to one of our Fourthwall product pages inside a post's Markdown, in order.
+ * A post whose "Fourthwall product link" field is empty (or that predates the field)
+ * still gets its "Buy the PDF" button from the first of these.
+ */
+export function shopLinksInContent(markdown: string | null | undefined): string[] {
+  const found = (markdown ?? "").match(/https:\/\/[a-z0-9-]+\.fourthwall\.com\/products\/[a-z0-9-]+\/?/g) ?? [];
+  return [...new Set(found.map((u) => u.replace(/\/$/, "")))].filter((u) => isFourthwallProductUrl(u));
+}
+
 /** Every public product across all catalog pages. Cached for the request, and the fetch for 5 minutes. */
 export const getAllFourthwallProducts = cache(async (): Promise<ShopProduct[]> => {
   const all: ShopProduct[] = [];

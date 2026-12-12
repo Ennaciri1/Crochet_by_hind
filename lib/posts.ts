@@ -1,3 +1,4 @@
+import { shopLinksInContent } from "./fourthwall";
 import { getPublicClient } from "./supabase/public";
 import type { Post, PostSummary } from "./types";
 
@@ -40,16 +41,16 @@ export async function getPostsByCategory(category: string, limit = 48): Promise<
 }
 
 /**
- * Previews of paid PDF patterns: posts that link to one Etsy listing and carry
- * no free instructions. The home page shows them in their own clearly labelled
- * section so nobody mistakes a paid pattern for a free one.
+ * Previews of paid PDF patterns: posts with no free instructions that link to an
+ * Etsy listing or to a Fourthwall product. The home page shows them in their own
+ * clearly labelled section so nobody mistakes a paid pattern for a free one.
  */
 export async function getPdfPatternPosts(limit = 6): Promise<PostSummary[]> {
   const query = publishedQuery(SUMMARY_FIELDS);
   if (!query) return [];
   const { data, error } = await query
-    .like("etsy_url", "https://www.etsy.com/listing/%")
     .eq("pattern", "")
+    .or('etsy_url.like."https://www.etsy.com/listing/*",content.ilike."*fourthwall.com/products/*"')
     .order("published_at", { ascending: false })
     .limit(limit);
   if (error) console.error("getPdfPatternPosts:", error.message);
@@ -62,12 +63,23 @@ export async function getPdfPatternPosts(limit = 6): Promise<PostSummary[]> {
  * supabase/add-shop-url.sql has run (the query then fails and is ignored).
  */
 export async function getShopPreviewLinks(): Promise<Record<string, string>> {
-  const query = publishedQuery("slug, shop_url");
-  if (!query) return {};
-  const { data, error } = await query.neq("shop_url", "");
-  if (error) return {};
-  const rows = (data as unknown as { slug: string; shop_url: string }[]) ?? [];
-  return Object.fromEntries(rows.map((r) => [r.shop_url.trim().replace(/\/$/, ""), r.slug]));
+  const links: Record<string, string> = {};
+  // Product links written in an article (the newest post wins a product).
+  const mentions = publishedQuery("slug, content");
+  if (mentions) {
+    const { data } = await mentions.ilike("content", "%fourthwall.com/products/%").order("published_at", { ascending: true });
+    for (const r of (data as unknown as { slug: string; content: string }[]) ?? [])
+      for (const url of shopLinksInContent(r.content)) links[url] = r.slug;
+  }
+  // The "Fourthwall product link" field overrides them (absent before the SQL has run).
+  const fields = publishedQuery("slug, shop_url");
+  if (fields) {
+    const { data, error } = await fields.neq("shop_url", "");
+    if (!error)
+      for (const r of (data as unknown as { slug: string; shop_url: string }[]) ?? [])
+        links[r.shop_url.trim().replace(/\/$/, "")] = r.slug;
+  }
+  return links;
 }
 
 /** How many cards one listing page shows. A multiple of 6 fills 1, 2 and 3 columns evenly. */

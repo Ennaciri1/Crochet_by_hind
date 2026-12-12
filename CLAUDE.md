@@ -210,8 +210,11 @@ without any inline script. It is an enhancement — with JavaScript off the phot
   "Buy the PDF · $price" button (live price from the catalog via `findFourthwallProduct()`), with Etsy demoted to
   "Also on Etsy". Only paid previews with one visible price emit **Product** JSON-LD; free patterns never do, since a
   price beside "free pattern" in Google would mislead. Shop cards link back to the post through
-  `getShopPreviewLinks()`. Before the SQL has run, `savePost` retries without the field and says so, and the CLI
-  importer only sends `shop_url` when a row has one. The xlsx importer does not know the field.
+  `getShopPreviewLinks()`. When the field is empty (or before the SQL has run), the first Fourthwall product link
+  written in the article is used instead (`shopLinksInContent()`); the home PDF section and the shop back-links read
+  those in-article links too, so a post works as soon as its text links to the product. Before the SQL has run,
+  `savePost` retries without the field and says so, and the CLI importer only sends `shop_url` when a row has one.
+  The xlsx importer does not know the field.
 - `npm run seo:check [-- --base http://localhost:3000]` crawls the sitemap: status, canonical, titles/descriptions
   (length and duplicates), H1, JSON-LD validity, alt attributes, broken internal links, orphans and the retired
   redirects. Run it after layout or metadata changes. SEO reports, the keyword map and the worklog live in
