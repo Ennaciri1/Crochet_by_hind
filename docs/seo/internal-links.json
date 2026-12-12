@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "crochet-granny-square-cardigan",
+    "why": "Joining section → new joining tutorial",
+    "find": "A cardigan with mixed seams reads as a mistake even when nobody can say why.",
+    "replace": "A cardigan with mixed seams reads as a mistake even when nobody can say why. Step-by-step instructions for each method, plus join-as-you-go, are in [how to join granny squares](/blog/how-to-join-granny-squares)."
+  },
+  {
+    "slug": "crochet-granny-square-cardigan",
+    "why": "Sizing tip → layout guide",
+    "find": "**Make one square and measure it.** The whole cardigan is counted in squares, so that one measurement decides the size. Bigger square, bigger cardigan.",
+    "replace": "**Make one square and measure it.** The whole cardigan is counted in squares, so that one measurement decides the size. Bigger square, bigger cardigan. [How to plan a granny square cardigan layout](/blog/granny-square-cardigan-layout) turns that measurement into a square count."
+  },
+  {
+    "slug": "sunflower-granny-square-crochet-cardigan",
+    "why": "Joining step → joining tutorial",
+    "find": "Join the squares into the 5 panels.",
+    "replace": "Join the squares into the 5 panels. Other joining methods are compared in [how to join granny squares](/blog/how-to-join-granny-squares)."
+  },
+  {
+    "slug": "sunflower-granny-square-crochet-cardigan",
+    "why": "Layout step → layout guide for other sizes",
+    "find": "Lay all 54 squares on the floor before joining and arrange them into 5 panels:",
+    "replace": "Lay all 54 squares on the floor before joining and arrange them into 5 panels. For a different size, [work out your own square count](/blog/granny-square-cardigan-layout) first. The layout for size S–M:"
+  },
+  {
+    "slug": "crochet-motorcycle-keychain-pattern",
+    "why": "Gift ideas → small crochet gifts",
+    "find": "Looking for more handmade gift ideas? Try my [Crochet Gingerbread Man](/blog/crochet-gingerbread-man-amigurumi) or the [Giant Crochet Strawberry](/blog/crochet-strawberry-plush-pattern).",
+    "replace": "Looking for more handmade gift ideas? Try my [Crochet Gingerbread Man](/blog/crochet-gingerbread-man-amigurumi) or the [Giant Crochet Strawberry](/blog/crochet-strawberry-plush-pattern), or browse my list of [small crochet gifts](/blog/small-crochet-gifts)."
+  },
+  {
+    "slug": "crochet-gingerbread-man-amigurumi",
+    "why": "Christmas makes → small crochet gifts",
+    "find": "Looking for more Christmas makes? Try my [Candy Cane Curly Wreath](/blog/candy-cane-curly-wreath-crochet-ornament) or the free [Spiral Christmas Tree Ornament](/blog/spiral-christmas-tree-ornament-free-crochet-pattern).",
+    "replace": "Looking for more Christmas makes? Try my [Candy Cane Curly Wreath](/blog/candy-cane-curly-wreath-crochet-ornament) or the free [Spiral Christmas Tree Ornament](/blog/spiral-christmas-tree-ornament-free-crochet-pattern). For stocking stuffers and last-minute ideas, see [small crochet gifts](/blog/small-crochet-gifts)."
+  },
+  {
+    "slug": "how-to-read-a-crochet-pattern",
+    "why": "Next project → beginner projects list",
+    "find": "When you're ready for your next project, take a look at the ad-free PDF patterns in my [Etsy shop](https://www.etsy.com/shop/CrochetByHind).",
+    "replace": "When you're ready for your next project, try [these easy crochet projects for beginners](/blog/easy-crochet-projects-for-beginners), listed in the order to make them, or take a look at the ad-free PDF patterns in my [Etsy shop](https://www.etsy.com/shop/CrochetByHind)."
+  },
+  {
+    "slug": "crochet-hook-sizes-chart",
+    "why": "Next pattern → beginner projects list",
+    "find": "With the right hook in hand, you are ready to start. Browse the free patterns here,",
+    "replace": "With the right hook in hand, you are ready to start. New to crochet? Begin with these [easy crochet projects for beginners](/blog/easy-crochet-projects-for-beginners). Browse the free patterns here,"
+  }
+]

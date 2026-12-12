@@ -47,7 +47,8 @@ export default function HomeAboutAndFaq({ siteName, author }: { siteName: string
             <p>
               A digital file with the written crochet instructions, not a finished crochet item. Etsy handles the
               payment and the download, and nothing is shipped. Read the preview first to check the yarn, hook and
-              skill level.
+              skill level, and see <Link href="/blog/how-crochet-pdf-patterns-work">how crochet PDF patterns work</Link>{" "}
+              for downloading and printing.
             </p>
           </div>
         </details>
@@ -65,9 +66,9 @@ export default function HomeAboutAndFaq({ siteName, author }: { siteName: string
           <div>
             <p>
               Start with <Link href="/blog/how-to-read-a-crochet-pattern">how to read a crochet pattern</Link> and the{" "}
-              <Link href="/blog/crochet-hook-sizes-chart">crochet hook sizes chart</Link>, then try a short project such
-              as the <Link href="/blog/crochet-pumpkin-coaster-step-by-step">pumpkin coaster</Link> or the{" "}
-              <Link href="/blog/free-crochet-christmas-tree-ornament-pattern">Christmas tree ornament</Link>.
+              <Link href="/blog/crochet-hook-sizes-chart">crochet hook sizes chart</Link>, then follow these{" "}
+              <Link href="/blog/easy-crochet-projects-for-beginners">easy crochet projects for beginners</Link>, starting
+              with the <Link href="/blog/crochet-pumpkin-coaster-step-by-step">pumpkin coaster</Link>.
             </p>
           </div>
         </details>

@@ -8,8 +8,8 @@
   "category": "wearables",
   "difficulty": "beginner",
   "tags": ["granny square cardigan layout", "how many granny squares for a cardigan", "granny square cardigan size", "granny square cardigan", "crochet cardigan"],
-  "cover_url": "https://spitiqhqgqwrdnoonasg.supabase.co/storage/v1/object/public/images/posts/sunflower-granny-square-crochet-cardigan/1792614010964-panels.jpg#w=1122&h=1402",
-  "cover_alt": "Five crochet panels laid flat: the back, two fronts and two sleeves made of sunflower granny squares",
+  "cover_url": "https://spitiqhqgqwrdnoonasg.supabase.co/storage/v1/object/public/images/posts/sunflower-granny-square-crochet-cardigan/1793377667583-sunflower-squares-blocked.jpg",
+  "cover_alt": "Rows of blocked sunflower granny squares laid out in a grid",
   "faq": [
     { "q": "How many granny squares do I need for a cardigan?", "a": "It depends on the size of your blocked square and the size you want. The sunflower cardigan on this blog uses 54 squares for a size S–M. For any other size, measure one blocked square and divide your measurements by it, as shown in the worked example." },
     { "q": "How many granny squares for a large or XL cardigan?", "a": "Use the same calculation with your own chest and length measurements. You can add a column of squares to the back, make each square bigger with a larger hook or one extra round, or widen the front band." },
@@ -31,8 +31,6 @@ Almost every square-based cardigan is built from the same five rectangles:
 - **Two sleeves**, each a rectangle folded in half and seamed along its long edge.
 
 There is no shaping. No armholes, no sleeve caps, no decreases. The sleeves are joined straight across the top of the body, which is why these cardigans have a relaxed, dropped-shoulder fit.
-
-![Five crochet panels laid flat: the back, two fronts and two sleeves made of sunflower granny squares](https://spitiqhqgqwrdnoonasg.supabase.co/storage/v1/object/public/images/posts/sunflower-granny-square-crochet-cardigan/1792614010964-panels.jpg#w=1122&h=1402)
 
 ## A Worked Example: the 54-Square Sunflower Cardigan
 

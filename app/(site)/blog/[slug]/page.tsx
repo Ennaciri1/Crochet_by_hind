@@ -290,7 +290,8 @@ export default async function PostPage({ params }: Props) {
               <p>
                 {hasPattern
                   ? "The complete instructions are free above. The PDF is a printable copy to use away from the screen."
-                  : "This article is a project preview. The complete stitch instructions are a digital PDF pattern sold on Etsy: you download the written pattern, not a finished crochet item."}
+                  : "This article is a project preview. The complete stitch instructions are a digital PDF pattern sold on Etsy: you download the written pattern, not a finished crochet item."}{" "}
+                <Link href="/blog/how-crochet-pdf-patterns-work">How PDF patterns work</Link>
               </p>
             </div>
             <a className="btn btn-primary" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
