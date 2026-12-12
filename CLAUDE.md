@@ -199,6 +199,17 @@ without any inline script. It is an enhancement — with JavaScript off the phot
   `types` if it should keep the feed link.
 - A category with no posts is `noindex` and left out of the sitemap until its first post (thin-content guard).
   The sitemap lists each post's cover under `<image:loc>` and uses real `lastmod` dates, never "now".
+- **Unpublishing a post that has Google traffic** turns its URL into a 404. Add it to
+  [lib/retired-posts.json](lib/retired-posts.json) (old slug → closest live page). The post page consults that map
+  only when no published post has the slug, so republishing restores the post with no code change. Don't move these
+  into `next.config.ts` redirects: those win over a published post.
+- **Paid PDF previews** (an Etsy `/listing/` URL and an empty `pattern`) are listed on the home page by
+  `getPdfPatternPosts()`. There is no Product schema on purpose: the price is not on the page.
+- `npm run seo:check [-- --base http://localhost:3000]` crawls the sitemap: status, canonical, titles/descriptions
+  (length and duplicates), H1, JSON-LD validity, alt attributes, broken internal links, orphans and the retired
+  redirects. Run it after layout or metadata changes. SEO reports, the keyword map and the worklog live in
+  [docs/seo/](docs/seo/); article drafts in `content/seo-drafts/` become an import file with
+  `node scripts/build-seo-drafts.mjs` (always status draft).
 
 ## Ads
 
