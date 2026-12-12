@@ -209,7 +209,10 @@ without any inline script. It is an enhancement — with JavaScript off the phot
   (length and duplicates), H1, JSON-LD validity, alt attributes, broken internal links, orphans and the retired
   redirects. Run it after layout or metadata changes. SEO reports, the keyword map and the worklog live in
   [docs/seo/](docs/seo/); article drafts in `content/seo-drafts/` become an import file with
-  `node scripts/build-seo-drafts.mjs` (always status draft).
+  `node scripts/build-seo-drafts.mjs` (always status draft). `scripts/apply-seo-metadata.mjs` and
+  `scripts/add-internal-links.mjs` apply reviewed changes from `docs/seo/*.json` to live posts: dry run by default,
+  `--apply` to write, and they skip any post edited in /admin since the change was written. They write straight to
+  the database, so the pages refresh on the next ISR cycle (up to 5 minutes), not instantly.
 
 ## Ads
 

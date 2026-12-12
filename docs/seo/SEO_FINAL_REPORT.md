@@ -3,8 +3,7 @@
 **Result:** the critical leak is fixed in code (six indexed post addresses that answered 404 now redirect), the home
 page now leads to the six newest paid PDF patterns with a plain "digital download" label, five articles are written as drafts
 for the two clusters where Search Console shows demand, and a crawler checks the whole site in one command.
-**Nothing is live yet:** the work sits on the local branch `seo/organic-growth-dec-2026`, waiting for approval to
-push, merge and deploy. No database content was changed or published.
+**Update, end of 12 Dec:** all of this went live the same day with the owner's approval (see Deployment status).
 
 Supporting documents: [baseline](SEO_BASELINE.md) · [audit](SEO_AUDIT.md) · [keyword map](SEO_KEYWORD_MAP.csv) ·
 [content calendar](SEO_CONTENT_CALENDAR.md) · [worklog](SEO_WORKLOG.md).
@@ -118,8 +117,10 @@ No field data exists yet, and the PageSpeed Insights API was over quota during t
 
 ## Deployment status
 
-Not deployed. Commits are local on `seo/organic-growth-dec-2026`; nothing has been pushed. No database row was
-created or changed.
+Deployed on 2026-12-12 after the owner's approval: PR #7 merged, production `seo:check` 0 errors on 42 pages. The
+five articles, the four metadata changes, eight internal links and the author bio correction are live; the duplicate
+sunflower post is a draft that redirects. Indexing was requested for the gifts and layout articles. See
+SEO_WORKLOG.md for what is still open.
 
 ## Next 30, 60 and 90 days
 

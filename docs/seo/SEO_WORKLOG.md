@@ -5,7 +5,31 @@ not need repeating.
 
 **Branch:** `seo/organic-growth-dec-2026` (local only, not pushed). **Last update:** 2026-12-12.
 
-## Session 2026-12-12
+## Status at the end of 2026-12-12 (read this first)
+
+Done and live, with the owner's approval:
+
+| What | Result |
+| --- | --- |
+| PR #7 merged and deployed | Retired-post redirects live: the gnome post and five others 308 instead of 404 |
+| Duplicate sunflower post | "Rust & Sage" set to draft; its address now 308s to the main sunflower post |
+| 5 new articles | Imported and published; indexing requested for small-crochet-gifts and granny-square-cardigan-layout |
+| Layout article | The sunflower "panels" photo was removed: the image shows a different square count (3×5 back) than the pattern (5×4) |
+| Metadata | The 4 changes in metadata-updates.json applied |
+| Internal links | 8 links from 6 older posts to the new articles (docs/seo/internal-links.json, scripts/add-internal-links.mjs) |
+| Author bio | "tested, photographed step by step" replaced by "with stitch counts for every round" (the teddy bear PDF is labelled an untested prototype) |
+| Follow-up PR | Home FAQ and every PDF preview link to the new articles |
+| Check | `npm run seo:check` on production: 42 pages, 0 errors |
+
+Still open (owner):
+
+1. **Brand name:** "Crochet Henouda", "Crochet by Hind" or "Crochet by Henouda" — pick one, then align settings, the three SEO titles ending "| Crochet by Hind", and the shop page.
+2. **Real photos** instead of generated illustrations, first on the sunflower cardigan step 7 image (it contradicts the written layout) and the most-visited previews.
+3. **Republish the Scandinavian gnome crochet post** once its images are settled (its redirect switches off by itself).
+4. Calendar items 6 onward (SEO_CONTENT_CALENDAR.md); "Needs owner" items need her patterns or photos.
+5. Re-measure against SEO_BASELINE.md on 2027-01-12.
+
+## Session 2026-12-12 (history)
 
 ### Done
 
@@ -23,7 +47,7 @@ not need repeating.
 | Metadata | 4 evidence-based title/description/tag changes for live posts | docs/seo/metadata-updates.json |
 | Checks | `npm run lint` clean · `npm test` 10/10 · `npm run build` OK, home still static · `seo:check` on the local build: 0 errors | — |
 
-### Waiting for the owner (nothing below has been done)
+### Waiting for the owner at the time of the first commit (items 1–4 and 6 since done, see status above)
 
 1. **Review and merge the branch.** It has to be pushed and opened as a pull request; Vercel deploys from `main`.
 2. **After deploy:** set `sunflower-granny-square-cardigan-free-pattern-rust-sage` to draft in /admin. Its redirect
