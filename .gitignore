@@ -19,3 +19,8 @@ next-env.d.ts
 # Photos sources (lourdes, non déployées)
 source-photos/
 patterns/
+
+# Database backups hold subscribers, messages and accounts: never commit them (the repo is public).
+*.backup
+*.backup.gz
+db_cluster-*
