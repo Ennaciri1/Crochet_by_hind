@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   // A generic "Shop" told Google nothing about what is sold here.
   title: "Crochet Pattern PDF Shop",
   description:
-    "Printable crochet pattern PDFs by Crochet by Hind: granny square cardigans, amigurumi, bookmarks, book sleeves and Christmas decor. Checkout on Fourthwall.",
+    "Printable crochet pattern PDFs by Crochet by Henouda: granny square cardigans, amigurumi, bookmarks, book sleeves and Christmas decor. Checkout on Fourthwall.",
   alternates: { canonical: "/shop" },
 };
 
@@ -25,7 +25,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
       <header className="page-head">
         <h1>Shop crochet pattern PDFs</h1>
         <p>
-          Digital patterns by Crochet by Hind. Each product is a PDF download with written instructions, not a finished
+          Digital patterns by Crochet by Henouda. Each product is a PDF download with written instructions, not a finished
           item. Open a product for its details and checkout on Fourthwall.
         </p>
       </header>
