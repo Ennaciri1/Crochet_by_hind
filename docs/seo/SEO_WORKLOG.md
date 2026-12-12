@@ -23,7 +23,7 @@ Done and live, with the owner's approval:
 
 Still open (owner):
 
-1. **Brand name:** "Crochet Henouda", "Crochet by Hind" or "Crochet by Henouda" — pick one, then align settings, the three SEO titles ending "| Crochet by Hind", and the shop page.
+1. ~~Brand name~~ **Done 2026-12-12: "Crochet by Henouda"** — site name, SEO titles, post and page text (`scripts/rename-brand.mjs`), shop page and fallbacks. Real account names were kept: the Etsy shop URL `CrochetByHind` and the contact email. Renaming the Etsy shop itself is an Etsy setting the owner can change.
 2. **Real photos** instead of generated illustrations, first on the sunflower cardigan step 7 image (it contradicts the written layout) and the most-visited previews.
 3. **Republish the Scandinavian gnome crochet post** once its images are settled (its redirect switches off by itself).
 4. Calendar items 6 onward (SEO_CONTENT_CALENDAR.md); "Needs owner" items need her patterns or photos.
