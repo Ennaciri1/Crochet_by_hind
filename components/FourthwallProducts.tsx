@@ -12,7 +12,10 @@ export default function FourthwallProducts({ products }: { products: ShopProduct
                 <div className="media">
                   <CoverImage
                     src={product.image}
-                    alt=""
+                    // The product name doubles as alt text so Google Images can
+                    // tell the photos apart; it is short, so screen readers
+                    // only hear it once more than the heading below.
+                    alt={product.name}
                     sizes="(max-width: 359px) 92vw, (max-width: 1023px) 47vw, 380px"
                     quality={75}
                   />

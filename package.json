@@ -9,7 +9,8 @@
     "lint": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "import:posts": "node --env-file=.env.local scripts/import-to-supabase.mjs",
-    "backfill:image-sizes": "node --env-file=.env.local scripts/backfill-image-sizes.mjs"
+    "backfill:image-sizes": "node --env-file=.env.local scripts/backfill-image-sizes.mjs",
+    "seo:check": "node scripts/seo-check.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

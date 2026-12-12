@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "crochet-strawberry-plush-pattern",
+    "why": "GSC (90 days): 140 impressions, 1.4% CTR. The query 'crochet strawberry plush' sits at position 3.3 with 0 clicks, and 'giant strawberry plush' / 'big strawberry plush' also appear. The title never says 'giant', the word those searchers use.",
+    "expect": {
+      "seo_title": "Crochet Strawberry Plush Pattern (Easy Amigurumi)"
+    },
+    "set": {
+      "seo_title": "Giant Crochet Strawberry Plush Pattern (Easy Amigurumi)"
+    }
+  },
+  {
+    "slug": "crochet-hexagon-cardigan-ideas-for-fall",
+    "why": "GSC: 79 impressions at position 18.8; 'hexagon granny square cardigan' ranks 23.6. 'for Fall' dates the page in winter, when granny square cardigan searches rise (Google Trends, January). The description now leads with how the shape works.",
+    "expect": {
+      "seo_title": "Hexagon Granny Square Cardigan: 3 Color Ideas for Fall"
+    },
+    "set": {
+      "seo_title": "Hexagon Granny Square Cardigan: How It Works + 3 Color Ideas",
+      "seo_description": "How a hexagon granny square cardigan works (two hexagons, two seams, no shaping), plus three color ideas and which yarn to choose for warmth or drape."
+    }
+  },
+  {
+    "slug": "fir-tree-garland-crochet-pattern",
+    "why": "Description is 172 characters, so Google cuts it off mid-sentence.",
+    "expect": {
+      "seo_title": "Fir Tree Garland Crochet Project Preview"
+    },
+    "set": {
+      "seo_description": "Project preview for textured crochet fir trees with cream stars on jute twine: materials, garland planning and photos. Stitch instructions are not included."
+    }
+  },
+  {
+    "slug": "crochet-pumpkin-coaster-step-by-step",
+    "why": "Its only tag is the misspelling 'begginer'. Tags feed the keywords in the page's structured data. Replaced with the queries this page already ranks for in Search Console.",
+    "expect": {
+      "seo_title": "Crochet Pumpkin Coaster: Easy 3-Round Tutorial"
+    },
+    "set": {
+      "tags": [
+        "crochet pumpkin coaster",
+        "pumpkin coaster crochet pattern",
+        "how to crochet a pumpkin coaster",
+        "fall crochet",
+        "beginner crochet"
+      ]
+    }
+  }
+]

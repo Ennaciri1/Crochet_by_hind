@@ -1264,6 +1264,24 @@ textarea:focus { border-color: var(--accent); }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details > div { padding: 0 0 1rem; color: var(--ink-soft); }
 
+/* ---------- Home: one-line intro under a section heading ---------- */
+.section-lede { margin: -0.4rem 0 1.2rem; max-width: 46em; color: var(--ink-soft); }
+
+/* ---------- Home: about the site + beginner questions ---------- */
+/* One column on a phone; the intro sits beside the questions from 880px. */
+.home-about {
+  display: grid;
+  gap: 1.5rem 3rem;
+  margin: 3rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.home-about h2 { margin: 0 0 0.6rem; }
+.home-about-text p { color: var(--ink-soft); }
+@media (min-width: 880px) {
+  .home-about { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+}
+
 .related { margin-top: 2.5rem; }
 
 /* ---------- Likes, sharing and reader conversations ---------- */

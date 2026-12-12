@@ -1,0 +1,69 @@
+# SEO worklog
+
+Checkpoint for the next session. Read this first; it says what is done, what is waiting and why, so the audit does
+not need repeating.
+
+**Branch:** `seo/organic-growth-dec-2026` (local only, not pushed). **Last update:** 2026-12-12.
+
+## Session 2026-12-12
+
+### Done
+
+| Area | What | Where |
+| --- | --- | --- |
+| Baseline | Search Console: 7/28/90-day totals, US, devices, countries, pages, queries, indexing, sitemap, CWV, homepage inspection | SEO_BASELINE.md |
+| Audit | 18 findings ranked Critical → Low, with evidence and status | SEO_AUDIT.md |
+| Fix (critical) | Retired posts 308 to their closest live page instead of 404; dormant while the post is published | lib/redirects.ts, lib/retired-posts.json, app/(site)/blog/[slug]/page.tsx |
+| Home page | "Printable PDF crochet patterns" section; about block; five-question FAQ; clearer section headings | app/(site)/page.tsx, components/HomeAboutAndFaq.tsx, lib/posts.ts, app/globals.css |
+| Product pages | Preview posts say plainly the PDF is a download, not a finished item | app/(site)/blog/[slug]/page.tsx |
+| Shop / about | Descriptive titles, descriptions, H1 and alt text; /shop in the sitemap | app/(site)/shop, components/FourthwallProducts.tsx, app/sitemap.ts, app/(site)/about |
+| SEO system | `npm run seo:check` crawler; draft builder with validation; metadata applier with drift protection; `--file` for the importer | scripts/seo-check.mjs, build-seo-drafts.mjs, apply-seo-metadata.mjs, import-to-supabase.mjs |
+| Keywords | 74-row keyword map, one target page per keyword | SEO_KEYWORD_MAP.csv |
+| Content | 5 articles written as drafts; 32-item 90-day calendar | content/seo-drafts/, SEO_CONTENT_CALENDAR.md |
+| Metadata | 4 evidence-based title/description/tag changes for live posts | docs/seo/metadata-updates.json |
+| Checks | `npm run lint` clean · `npm test` 10/10 · `npm run build` OK, home still static · `seo:check` on the local build: 0 errors | — |
+
+### Waiting for the owner (nothing below has been done)
+
+1. **Review and merge the branch.** It has to be pushed and opened as a pull request; Vercel deploys from `main`.
+2. **After deploy:** set `sunflower-granny-square-cardigan-free-pattern-rust-sage` to draft in /admin. Its redirect
+   to the main sunflower post then switches on. Move its rust & sage colorway photos into the main post first if
+   wanted. (PR #2 does the same with a config redirect and adds Instagram; it merges cleanly with this branch.)
+3. **Approve the 5 drafts**, then: `node scripts/build-seo-drafts.mjs` →
+   `npm run import:posts -- --file import/seo-drafts.json --apply` (creates drafts only) → review in /admin →
+   publish. Swap the reused cover photos for real ones where possible. `small-crochet-gifts` is seasonal: publish
+   it first.
+4. **Approve the metadata changes**, then `node --env-file=.env.local scripts/apply-seo-metadata.mjs --apply`, or
+   type them into /admin → Posts → SEO.
+5. **Brand name decision:** "Crochet Henouda", "Crochet by Hind" or "Crochet by Henouda". Then align the site name
+   (/admin → Settings), the three SEO titles ending "| Crochet by Hind", and the shop page text.
+6. **Author bio** (/admin → Settings) says patterns are "tested, photographed step by step"; several posts use
+   generated illustrations. Replace images with real photos or reword the bio.
+7. **Republish the Scandinavian gnome crochet post** when its images are settled: it was the second page by clicks.
+
+### After the owner's go-ahead (for the next session)
+
+- Push the branch, open the PR, give the owner the link.
+- After the deploy: `npm run seo:check` on production (expect 0 errors), then in Search Console request indexing
+  for the home page and each new article, and check the sitemap read date.
+- Add the internal links back to the new articles from older posts (listed per brief in the calendar). These are
+  database edits, so they also wait for approval.
+- Re-measure the baseline on 2027-01-12 and 2027-02-12 with the same filters.
+
+### Decisions
+
+- No Product schema on preview posts (no price on the page, no reviews); no FAQPage on the home page.
+- Retired-post redirects live in a JSON map checked after "not found", not in `next.config.ts`.
+- Home page FAQ copy is in code, like the existing hero text: it describes site policy (free vs PDF, US terms),
+  not posts. The `pages` table only holds the four legal/about pages.
+- Drafts live as Markdown in the repo, so they can be reviewed before touching the database.
+- Nothing was written to the database or published in this session.
+
+### Blockers and limits met
+
+- Search Console: only the URL-prefix property `https://www.crochethenouda.com/` is accessible; `sc-domain:` is not.
+- Core Web Vitals: no field data yet. The PageSpeed Insights API was over its shared daily quota; a desktop lab
+  reading in Chrome is recorded in the audit instead.
+- The service-role key was not used by Claude; scripts that write to the database are run by the owner.
+- Keyword volumes are the Ahrefs free-tool bands from 2026-11-05 (Keyword Planner is unavailable while the Google
+  Ads account is in setup). Autocomplete checks are from 2026-12-12.

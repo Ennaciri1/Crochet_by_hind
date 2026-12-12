@@ -4,6 +4,7 @@
 //   Really import:             npm run import:posts -- --apply
 //
 // Reads import/posts.json (an array of posts) and the photos in import/photos/.
+// Another file: npm run import:posts -- --file import/seo-drafts.json
 // Needs SUPABASE_SERVICE_ROLE_KEY in .env.local (Supabase → Project Settings → API keys).
 // Posts whose slug already exists are skipped, so running it twice is safe.
 
@@ -14,7 +15,9 @@ import { extname, join } from "node:path";
 const ROOT = new URL("..", import.meta.url).pathname;
 const IMPORT_DIR = join(ROOT, "import");
 const PHOTOS_DIR = join(IMPORT_DIR, "photos");
-const POSTS_FILE = join(IMPORT_DIR, "posts.json");
+const fileFlag = process.argv.indexOf("--file");
+const POSTS_FILE = fileFlag > 0 && process.argv[fileFlag + 1] ? join(ROOT, process.argv[fileFlag + 1]) : join(IMPORT_DIR, "posts.json");
+const POSTS_NAME = POSTS_FILE.slice(ROOT.length);
 const BUCKET = "images";
 const APPLY = process.argv.includes("--apply");
 
@@ -48,15 +51,15 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url) fail("NEXT_PUBLIC_SUPABASE_URL is missing from .env.local.");
 if (!key) fail("SUPABASE_SERVICE_ROLE_KEY is missing from .env.local (Supabase → Project Settings → API keys → service_role).");
-if (!existsSync(POSTS_FILE)) fail(`No file at import/posts.json.`);
+if (!existsSync(POSTS_FILE)) fail(`No file at ${POSTS_NAME}.`);
 
 let posts;
 try {
   posts = JSON.parse(readFileSync(POSTS_FILE, "utf8"));
 } catch (e) {
-  fail(`import/posts.json is not valid JSON: ${e.message}`);
+  fail(`${POSTS_NAME} is not valid JSON: ${e.message}`);
 }
-if (!Array.isArray(posts)) fail("import/posts.json must be an array: [ { ...post }, { ...post } ]");
+if (!Array.isArray(posts)) fail(`${POSTS_NAME} must be an array: [ { ...post }, { ...post } ]`);
 
 const supabase = createClient(url, key, { auth: { persistSession: false } });
 

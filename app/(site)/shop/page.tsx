@@ -5,8 +5,10 @@ import FourthwallProducts from "@/components/FourthwallProducts";
 import { getFourthwallProducts, getFourthwallShopUrl } from "@/lib/fourthwall";
 
 export const metadata: Metadata = {
-  title: "Shop",
-  description: "Explore the Crochet by Hind catalog and shop on Fourthwall.",
+  // A generic "Shop" told Google nothing about what is sold here.
+  title: "Crochet Pattern PDF Shop",
+  description:
+    "Printable crochet pattern PDFs by Crochet by Hind: granny square cardigans, amigurumi, bookmarks, book sleeves and Christmas decor. Checkout on Fourthwall.",
   alternates: { canonical: "/shop" },
 };
 
@@ -21,8 +23,11 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   return (
     <div className="wrap">
       <header className="page-head">
-        <h1>Shop Crochet by Hind</h1>
-        <p>Browse the catalog and open a product on Fourthwall for details and checkout.</p>
+        <h1>Shop crochet pattern PDFs</h1>
+        <p>
+          Digital patterns by Crochet by Hind. Each product is a PDF download with written instructions, not a finished
+          item. Open a product for its details and checkout on Fourthwall.
+        </p>
       </header>
       {products.length ? (
         <FourthwallProducts products={products} />

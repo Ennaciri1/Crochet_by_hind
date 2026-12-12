@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getCategories } from "@/lib/categories";
 import { parseImageMeta } from "@/lib/images";
+import { getFourthwallShopUrl } from "@/lib/fourthwall";
 import { getAllPublishedSlugs } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
 
@@ -54,6 +55,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
       ...(p.cover_url ? { images: [absoluteUrl(parseImageMeta(p.cover_url).src)] } : {}),
     })),
+    // The pattern shop answers 404 when no Fourthwall shop is configured, so it is listed only when it exists.
+    ...(getFourthwallShopUrl() ? [{ url: absoluteUrl("/shop"), changeFrequency: "weekly" as const, priority: 0.6 }] : []),
     ...["/about", "/contact", "/privacy-policy", "/terms", "/disclaimer"].map((path) => ({
       url: absoluteUrl(path),
       changeFrequency: "yearly" as const,

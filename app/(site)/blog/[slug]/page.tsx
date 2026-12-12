@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import AdSlot from "@/components/AdSlot";
 import AdSenseScript from "@/components/AdSenseScript";
 import AuthorBio from "@/components/AuthorBio";
@@ -17,6 +17,7 @@ import YarnBall from "@/components/YarnBall";
 import { getCategory, yarnVars } from "@/lib/categories";
 import { getToc, markdownToText, readingTime, renderArticleWithBreak } from "@/lib/markdown";
 import { getAllPublishedSlugs, getPostBySlug, getRelatedPosts } from "@/lib/posts";
+import { retiredPostTarget } from "@/lib/redirects";
 import { authorSchema, organizationSchema, toIsoDuration } from "@/lib/schema";
 import { absoluteUrl, getSiteSettings, siteOpenGraph } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
@@ -65,7 +66,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) notFound();
+  if (!post) {
+    // A post that was unpublished but still has visitors from Google goes to its
+    // closest live page instead of "not found" (see lib/redirects.ts).
+    const target = retiredPostTarget(slug);
+    if (target) permanentRedirect(target);
+    notFound();
+  }
 
   const [category, site] = await Promise.all([getCategory(post.category), getSiteSettings()]);
   const hasPattern = post.pattern.trim().length > 0;
@@ -172,7 +179,9 @@ export default async function PostPage({ params }: Props) {
         <h1>{post.title}</h1>
         {post.excerpt && <p className="post-summary">{post.excerpt}</p>}
         {!hasPattern && hasProductListing && (
-          <p className="post-summary">Project preview: the complete stitch instructions are in the PDF listing linked below.</p>
+          <p className="post-summary">
+            Project preview: the complete stitch instructions are in a paid digital PDF pattern on Etsy, linked below.
+          </p>
         )}
         <p className="post-meta">
           <span>
@@ -281,7 +290,7 @@ export default async function PostPage({ params }: Props) {
               <p>
                 {hasPattern
                   ? "The complete instructions are free above. The PDF is a printable copy to use away from the screen."
-                  : "This article is a project preview. The PDF listing has the complete stitch instructions and purchase details."}
+                  : "This article is a project preview. The complete stitch instructions are a digital PDF pattern sold on Etsy: you download the written pattern, not a finished crochet item."}
               </p>
             </div>
             <a className="btn btn-primary" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
