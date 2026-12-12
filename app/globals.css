@@ -1082,6 +1082,9 @@ textarea:focus { border-color: var(--accent); }
 }
 .etsy-box h2 { font-size: clamp(1.15rem, 3vw, 1.3rem); margin: 0 0 0.3rem; }
 .etsy-box p { margin: 0; color: var(--ink-soft); font-size: 0.98rem; }
+/* Fourthwall "Buy the PDF" button with the Etsy listing as a quieter second choice. */
+.etsy-box-actions { display: grid; gap: 0.45rem; justify-items: center; }
+.etsy-box-actions a:not(.btn) { font-family: var(--font-head); font-size: 0.9rem; }
 
 /* ---------- Article layout: content + optional sticky sidebar ---------- */
 /* One column everywhere by default, so on a phone the sign-up box is simply

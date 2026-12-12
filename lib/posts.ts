@@ -56,6 +56,20 @@ export async function getPdfPatternPosts(limit = 6): Promise<PostSummary[]> {
   return (data as unknown as PostSummary[]) ?? [];
 }
 
+/**
+ * Which blog post presents each Fourthwall product: product URL → post slug.
+ * The shop cards use it to link back to the pattern's article. Empty until
+ * supabase/add-shop-url.sql has run (the query then fails and is ignored).
+ */
+export async function getShopPreviewLinks(): Promise<Record<string, string>> {
+  const query = publishedQuery("slug, shop_url");
+  if (!query) return {};
+  const { data, error } = await query.neq("shop_url", "");
+  if (error) return {};
+  const rows = (data as unknown as { slug: string; shop_url: string }[]) ?? [];
+  return Object.fromEntries(rows.map((r) => [r.shop_url.trim().replace(/\/$/, ""), r.slug]));
+}
+
 /** How many cards one listing page shows. A multiple of 6 fills 1, 2 and 3 columns evenly. */
 export const POSTS_PER_PAGE = 12;
 

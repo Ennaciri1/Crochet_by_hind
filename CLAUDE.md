@@ -204,7 +204,14 @@ without any inline script. It is an enhancement — with JavaScript off the phot
   only when no published post has the slug, so republishing restores the post with no code change. Don't move these
   into `next.config.ts` redirects: those win over a published post.
 - **Paid PDF previews** (an Etsy `/listing/` URL and an empty `pattern`) are listed on the home page by
-  `getPdfPatternPosts()`. There is no Product schema on purpose: the price is not on the page.
+  `getPdfPatternPosts()`.
+- **Fourthwall product links.** `posts.shop_url` (added by [supabase/add-shop-url.sql](supabase/add-shop-url.sql),
+  edited in /admin as "Fourthwall product link") holds the product page of a pattern's PDF. The post page then shows a
+  "Buy the PDF · $price" button (live price from the catalog via `findFourthwallProduct()`), with Etsy demoted to
+  "Also on Etsy". Only paid previews with one visible price emit **Product** JSON-LD; free patterns never do, since a
+  price beside "free pattern" in Google would mislead. Shop cards link back to the post through
+  `getShopPreviewLinks()`. Before the SQL has run, `savePost` retries without the field and says so, and the CLI
+  importer only sends `shop_url` when a row has one. The xlsx importer does not know the field.
 - `npm run seo:check [-- --base http://localhost:3000]` crawls the sitemap: status, canonical, titles/descriptions
   (length and duplicates), H1, JSON-LD validity, alt attributes, broken internal links, orphans and the retired
   redirects. Run it after layout or metadata changes. SEO reports, the keyword map and the worklog live in

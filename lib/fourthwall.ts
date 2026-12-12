@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 
 const PAGE_SIZE = 24;
 const CATALOG_URL = "https://storefront-api.fourthwall.com/v1/collections/all/products";
@@ -17,6 +18,10 @@ export type ShopProduct = {
   href: string;
   image: string | null;
   price: string | null;
+  /** Lowest USD price as a number, for structured data. */
+  priceValue: number | null;
+  /** True when variants have different prices ("From $3.00 USD"). */
+  priceIsRange: boolean;
 };
 
 export function getFourthwallShopUrl() {
@@ -42,13 +47,17 @@ function productImage(images: StorefrontProduct["images"]) {
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-function productPrice(variants: StorefrontProduct["variants"]) {
-  const prices = (variants ?? []).flatMap(({ unitPrice }) => {
+function usdPrices(variants: StorefrontProduct["variants"]) {
+  return (variants ?? []).flatMap(({ unitPrice }) => {
     const value = unitPrice?.value;
     return unitPrice?.currency === "USD" && typeof value === "number" && Number.isFinite(value) && value >= 0
       ? [value]
       : [];
   });
+}
+
+function productPrice(variants: StorefrontProduct["variants"]) {
+  const prices = usdPrices(variants);
   if (prices.length === 0) return null;
   const lowest = Math.min(...prices);
   const text = `${usd.format(lowest)} USD`;
@@ -88,11 +97,14 @@ export async function getFourthwallProducts(page = 1): Promise<{
     const products = data.results.flatMap((product) => {
       if (product?.access?.type !== "PUBLIC" || typeof product.name !== "string" ||
           !product.name.trim() || typeof product.slug !== "string" || !/^[a-z0-9-]+$/.test(product.slug)) return [];
+      const prices = usdPrices(product.variants);
       return [{
         name: product.name,
         href: `${shop}/products/${product.slug}`,
         image: productImage(product.images),
         price: productPrice(product.variants),
+        priceValue: prices.length ? Math.min(...prices) : null,
+        priceIsRange: new Set(prices).size > 1,
       }];
     });
     return { products, hasNext: data.paging?.hasNextPage === true, unavailable: false };
@@ -101,4 +113,30 @@ export async function getFourthwallProducts(page = 1): Promise<{
     console.warn("Fourthwall catalog is temporarily unavailable");
     return empty;
   }
+}
+
+/**
+ * Is this a product page on our own Fourthwall shop? Only those links get the
+ * "Buy the PDF" button, so a typo or another site's URL is never shown as ours.
+ */
+export function isFourthwallProductUrl(url: string | null | undefined): url is string {
+  const shop = getFourthwallShopUrl();
+  return Boolean(shop && url && new RegExp(`^${shop.replace(/\./g, "\\.")}/products/[a-z0-9-]+/?$`).test(url.trim()));
+}
+
+/** Every public product across all catalog pages. Cached for the request, and the fetch for 5 minutes. */
+export const getAllFourthwallProducts = cache(async (): Promise<ShopProduct[]> => {
+  const all: ShopProduct[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const { products, hasNext } = await getFourthwallProducts(page);
+    all.push(...products);
+    if (!hasNext) break;
+  }
+  return all;
+});
+
+/** The live catalog entry (name, price, photo) behind a product link, or null if it is gone or hidden. */
+export async function findFourthwallProduct(url: string): Promise<ShopProduct | null> {
+  const path = (u: string) => u.trim().replace(/\/$/, "");
+  return (await getAllFourthwallProducts()).find((p) => path(p.href) === path(url)) ?? null;
 }

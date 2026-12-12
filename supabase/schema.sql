@@ -29,6 +29,7 @@ create table if not exists public.posts (
   pattern         text not null default '',          -- instructions (Markdown). Empty = no pattern card.
   faq             jsonb not null default '[]'::jsonb, -- [{ "q": "...", "a": "..." }]
   etsy_url        text not null default '',
+  shop_url        text not null default '',          -- Fourthwall product page for this pattern's PDF
   seo_title       text not null default '',
   seo_description text not null default '',
   status          text not null default 'draft' check (status in ('draft', 'published')),

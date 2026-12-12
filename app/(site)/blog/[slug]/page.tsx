@@ -15,6 +15,7 @@ import PostCommunity, { CommunityActions, CommunityDiscussion } from "@/componen
 import SubscribeForm from "@/components/SubscribeForm";
 import YarnBall from "@/components/YarnBall";
 import { getCategory, yarnVars } from "@/lib/categories";
+import { findFourthwallProduct, isFourthwallProductUrl } from "@/lib/fourthwall";
 import { getToc, markdownToText, readingTime, renderArticleWithBreak } from "@/lib/markdown";
 import { getAllPublishedSlugs, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { retiredPostTarget } from "@/lib/redirects";
@@ -79,6 +80,13 @@ export default async function PostPage({ params }: Props) {
   const showAds = hasPattern || post.category === "tutorials";
   const adClient = showAds && site.adsEnabled ? site.adsenseClient : "";
   const hasProductListing = /^https:\/\/(?:www\.)?etsy\.com\/listing\//i.test(post.etsy_url || "");
+  // The Fourthwall product page for this pattern's PDF, set in /admin. It becomes the
+  // main "Buy the PDF" button, with the live price from the shop's catalog; Etsy, when
+  // there is a listing too, becomes the second choice.
+  const shopUrl = isFourthwallProductUrl(post.shop_url) ? post.shop_url.trim() : "";
+  const shopProduct = shopUrl ? await findFourthwallProduct(shopUrl) : null;
+  const buyLabel = `Buy the PDF${shopProduct?.price ? ` · ${shopProduct.price.replace(/ USD$/, "")}` : ""}`;
+  const sellsPdf = hasProductListing || Boolean(shopUrl);
   const toc = getToc(post.content);
   const { first, second } = renderArticleWithBreak(post.content);
   const minutes = readingTime(post.content, post.pattern);
@@ -114,6 +122,27 @@ export default async function PostPage({ params }: Props) {
     wordCount: markdownToText(`${post.content} ${post.pattern}`).split(" ").filter(Boolean).length,
     inLanguage: "en-US",
   };
+  // Paid previews describe one product whose price is shown on the page (the buy
+  // button), so they qualify for Product markup. Free patterns never get it: a price
+  // beside "free pattern" in Google would mislead and cost clicks.
+  const product =
+    !hasPattern && shopProduct && shopProduct.priceValue !== null && !shopProduct.priceIsRange
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          name: shopProduct.name,
+          description: post.seo_description || post.excerpt,
+          ...(shopProduct.image || image ? { image: shopProduct.image || image } : {}),
+          brand: { "@type": "Brand", name: site.name },
+          offers: {
+            "@type": "Offer",
+            price: shopProduct.priceValue.toFixed(2),
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url: shopUrl,
+          },
+        }
+      : null;
   const howTo = hasPattern
     ? {
         "@context": "https://schema.org",
@@ -149,6 +178,7 @@ export default async function PostPage({ params }: Props) {
     <article className="wrap" style={yarnVars(category?.color)}>
       <JsonLd data={article} />
       {howTo && <JsonLd data={howTo} />}
+      {product && <JsonLd data={product} />}
       {post.faq.length > 0 && (
         <JsonLd
           data={{
@@ -178,9 +208,9 @@ export default async function PostPage({ params }: Props) {
         )}
         <h1>{post.title}</h1>
         {post.excerpt && <p className="post-summary">{post.excerpt}</p>}
-        {!hasPattern && hasProductListing && (
+        {!hasPattern && sellsPdf && (
           <p className="post-summary">
-            Project preview: the complete stitch instructions are in a paid digital PDF pattern on Etsy, linked below.
+            Project preview: the complete stitch instructions are in a paid digital PDF pattern, linked below.
           </p>
         )}
         <p className="post-meta">
@@ -218,9 +248,14 @@ export default async function PostPage({ params }: Props) {
             ↓ Jump to pattern
           </a>
         )}
+        {shopUrl && (
+          <a className={hasPattern ? "btn" : "btn btn-primary"} href={shopUrl} target="_blank" rel="noopener">
+            {buyLabel}
+          </a>
+        )}
         {hasProductListing && (
           <a className="btn" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
-            {hasPattern ? "Get the printable PDF" : "View the PDF pattern"}
+            {shopUrl ? "Also on Etsy" : hasPattern ? "Get the printable PDF" : "View the PDF pattern"}
           </a>
         )}
         <a className="btn" href={pinterestUrl} target="_blank" rel="noopener">
@@ -282,7 +317,7 @@ export default async function PostPage({ params }: Props) {
         {hasPattern && <PatternCard post={post} />}
 
         {/* 7. Link to the matching PDF only when this article has one. */}
-        {hasProductListing && (
+        {sellsPdf && (
           <aside className="etsy-box">
             <YarnBall color="var(--yarn-peach)" size={72} />
             <div>
@@ -290,13 +325,26 @@ export default async function PostPage({ params }: Props) {
               <p>
                 {hasPattern
                   ? "The complete instructions are free above. The PDF is a printable copy to use away from the screen."
-                  : "This article is a project preview. The complete stitch instructions are a digital PDF pattern sold on Etsy: you download the written pattern, not a finished crochet item."}{" "}
+                  : "This article is a project preview. The complete stitch instructions are a digital PDF pattern: you download the written pattern, not a finished crochet item."}{" "}
                 <Link href="/blog/how-crochet-pdf-patterns-work">How PDF patterns work</Link>
               </p>
             </div>
-            <a className="btn btn-primary" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
-              View the PDF on Etsy
-            </a>
+            <div className="etsy-box-actions">
+              {shopUrl ? (
+                <a className="btn btn-primary" href={shopUrl} target="_blank" rel="noopener">
+                  {buyLabel}
+                </a>
+              ) : (
+                <a className="btn btn-primary" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
+                  View the PDF on Etsy
+                </a>
+              )}
+              {shopUrl && hasProductListing && (
+                <a href={post.etsy_url} target="_blank" rel="noopener noreferrer">
+                  Also on Etsy
+                </a>
+              )}
+            </div>
           </aside>
         )}
 

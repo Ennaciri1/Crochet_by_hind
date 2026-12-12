@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import FourthwallProducts from "@/components/FourthwallProducts";
 import { getFourthwallProducts, getFourthwallShopUrl } from "@/lib/fourthwall";
+import { getShopPreviewLinks } from "@/lib/posts";
 
 export const metadata: Metadata = {
   // A generic "Shop" told Google nothing about what is sold here.
@@ -17,7 +18,10 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
   if (!shop) notFound();
   const { page: rawPage } = await searchParams;
   const page = typeof rawPage === "string" && /^[1-9]\d{0,3}$/.test(rawPage) ? Number(rawPage) : 1;
-  const { products, hasNext, unavailable } = await getFourthwallProducts(page);
+  const [{ products, hasNext, unavailable }, previews] = await Promise.all([
+    getFourthwallProducts(page),
+    getShopPreviewLinks(),
+  ]);
   if (!unavailable && page > 1 && !products.length) notFound();
 
   return (
@@ -30,7 +34,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
         </p>
       </header>
       {products.length ? (
-        <FourthwallProducts products={products} />
+        <FourthwallProducts products={products} previews={previews} />
       ) : (
         <p className="empty">{unavailable ? "The catalog is temporarily unavailable." : "No products are listed yet."}</p>
       )}

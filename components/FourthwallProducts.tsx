@@ -1,7 +1,19 @@
+import Link from "next/link";
 import CoverImage from "@/components/CoverImage";
 import type { ShopProduct } from "@/lib/fourthwall";
 
-export default function FourthwallProducts({ products }: { products: ShopProduct[] }) {
+/**
+ * Product cards for the Fourthwall shop. `previews` (product URL → post slug)
+ * adds a link to the blog article that presents the pattern, so shoppers can
+ * read about it first and Google finds the article from the shop.
+ */
+export default function FourthwallProducts({
+  products,
+  previews = {},
+}: {
+  products: ShopProduct[];
+  previews?: Record<string, string>;
+}) {
   return (
     <ul className="post-grid">
       {products.map((product) => (
@@ -27,6 +39,11 @@ export default function FourthwallProducts({ products }: { products: ShopProduct
                 <p>View on Fourthwall</p>
               </div>
             </a>
+            {previews[product.href.replace(/\/$/, "")] && (
+              <Link className="card-conversation" href={`/blog/${previews[product.href.replace(/\/$/, "")]}`}>
+                See the pattern on the blog
+              </Link>
+            )}
           </article>
         </li>
       ))}
