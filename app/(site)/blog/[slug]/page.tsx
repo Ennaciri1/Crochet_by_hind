@@ -15,7 +15,7 @@ import PostCommunity, { CommunityActions, CommunityDiscussion } from "@/componen
 import SubscribeForm from "@/components/SubscribeForm";
 import YarnBall from "@/components/YarnBall";
 import { getCategory, yarnVars } from "@/lib/categories";
-import { findFourthwallProduct, isFourthwallProductUrl } from "@/lib/fourthwall";
+import { findFourthwallProduct, isFourthwallProductUrl, shopLinksInContent } from "@/lib/fourthwall";
 import { getToc, markdownToText, readingTime, renderArticleWithBreak } from "@/lib/markdown";
 import { getAllPublishedSlugs, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { retiredPostTarget } from "@/lib/redirects";
@@ -83,7 +83,9 @@ export default async function PostPage({ params }: Props) {
   // The Fourthwall product page for this pattern's PDF, set in /admin. It becomes the
   // main "Buy the PDF" button, with the live price from the shop's catalog; Etsy, when
   // there is a listing too, becomes the second choice.
-  const shopUrl = isFourthwallProductUrl(post.shop_url) ? post.shop_url.trim() : "";
+  const shopUrl = isFourthwallProductUrl(post.shop_url)
+    ? post.shop_url.trim()
+    : (shopLinksInContent(post.content)[0] ?? "");
   const shopProduct = shopUrl ? await findFourthwallProduct(shopUrl) : null;
   const buyLabel = `Buy the PDF${shopProduct?.price ? ` · ${shopProduct.price.replace(/ USD$/, "")}` : ""}`;
   const sellsPdf = hasProductListing || Boolean(shopUrl);
