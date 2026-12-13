@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
   return {
     title: "Terms of Use",
-    description: `The rules for using ${site.name} and its free crochet patterns.`,
+    description: `The rules for using ${site.name}: what you may make and sell from its free crochet patterns, and buying PDF patterns.`,
     alternates: { canonical: "/terms" },
   };
 }
