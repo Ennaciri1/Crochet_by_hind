@@ -452,7 +452,7 @@ You are welcome to pin our photos with the "Save to Pinterest" button, or share 
 
 ## Purchases
 
-PDF patterns are sold through [Etsy](https://www.etsy.com). Etsy's terms and refund policies apply to those purchases.
+PDF patterns are sold in [our pattern shop](/shop), where checkout is handled by Fourthwall, and on [Etsy](https://www.etsy.com). The terms and refund policy of the store you buy from apply to that purchase.
 
 ## No warranty
 
@@ -472,7 +472,7 @@ My Crochet Blog is supported by advertising. Ads are served by Google AdSense an
 
 ## Our own products
 
-Some links point to our own [Etsy shop](https://www.etsy.com), where we sell ad-free PDF versions of our patterns. If a post ever contains an affiliate link, it will be mentioned in that post.
+Some links point to our own [pattern shop](/shop) and [Etsy shop](https://www.etsy.com), where we sell ad-free PDF versions of our patterns. If a post ever contains an affiliate link, it will be mentioned in that post.
 
 ## Safety: toys and items for babies
 

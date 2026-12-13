@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
   return {
     title: "Disclaimer",
-    description: `Advertising, affiliate and safety disclaimer for ${site.name}.`,
+    description: `Advertising, affiliate links, our own pattern shop, and safety advice for crocheted toys and baby items at ${site.name}.`,
     alternates: { canonical: "/disclaimer" },
   };
 }
