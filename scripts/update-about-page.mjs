@@ -28,6 +28,7 @@ const supabase = createClient(url, key, { auth: { persistSession: false } });
 const changes = [
   {
     why: "her crochet history",
+    done: "## My crochet so far", // photos were added under it later (add-instagram-photos.mjs)
     find: "in clear **US crochet terms**.\n\n## Free patterns and PDF patterns",
     replace:
       "in clear **US crochet terms**.\n\n## My crochet so far\n\nI have shared my crochet on Instagram since 2023: bags, summer tops, mesh hats, jewelry and home decor, many of them made to order for people who message me there. This blog started in October 2026, so the patterns behind those pieces finally have a proper home, written out round by round.\n\n## Free patterns and PDF patterns",
@@ -36,7 +37,7 @@ const changes = [
     why: "the site's own pattern shop",
     find: "Some designs are sold as printable PDF patterns in my [Etsy shop](https://www.etsy.com/shop/CrochetByHind).",
     replace:
-      "Some designs are sold as printable PDF patterns in [my pattern shop](/shop) and on [Etsy](https://www.etsy.com/shop/CrochetByHind).",
+      "Some designs are sold as printable PDF patterns in [my pattern shop](/shop) and on [Etsy](https://www.etsy.com/shop/CrochetByHenouda).",
   },
   {
     why: "the new charts and diagrams",
@@ -57,7 +58,7 @@ if (error || !page) throw error ?? new Error("About page not found");
 let content = page.content;
 let changed = 0;
 for (const c of changes) {
-  if (content.includes(c.replace)) { console.log(`– already done: ${c.why}`); continue; }
+  if (content.includes(c.done ?? c.replace)) { console.log(`– already done: ${c.why}`); continue; }
   if (content.split(c.find).length - 1 !== 1) { console.log(`– skipped, text not found once: ${c.why}`); continue; }
   content = content.replace(c.find, c.replace);
   changed++;

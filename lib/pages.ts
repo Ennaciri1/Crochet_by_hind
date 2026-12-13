@@ -16,7 +16,7 @@ I design crochet patterns that are calm to make and lovely to use: soft amigurum
 
 ## Why the patterns are free
 
-I believe everyone should be able to learn to crochet. Many patterns on this blog are free to read. Some designs are available as PDFs in my [Etsy shop](https://www.etsy.com/shop/CrochetByHind). Every purchase helps me publish more free patterns.
+I believe everyone should be able to learn to crochet. Many patterns on this blog are free to read. Some designs are available as PDFs in my [Etsy shop](https://www.etsy.com/shop/CrochetByHenouda). Every purchase helps me publish more free patterns.
 
 ## What you will find here
 
@@ -114,7 +114,7 @@ You are welcome to pin our photos with the "Save to Pinterest" button, or share 
 
 ## Purchases
 
-PDF patterns are sold through [Etsy](https://www.etsy.com/shop/CrochetByHind). Etsy's terms and refund policies apply to those purchases.
+PDF patterns are sold through [Etsy](https://www.etsy.com/shop/CrochetByHenouda). Etsy's terms and refund policies apply to those purchases.
 
 ## No warranty
 
@@ -138,7 +138,7 @@ Crochet by Henouda may display advertising through Google AdSense. Ad units plac
 
 ## Our own products
 
-Some links point to our own [Etsy shop](https://www.etsy.com/shop/CrochetByHind), where we sell PDF versions of our patterns. If a post ever contains an affiliate link, it will be mentioned in that post.
+Some links point to our own [Etsy shop](https://www.etsy.com/shop/CrochetByHenouda), where we sell PDF versions of our patterns. If a post ever contains an affiliate link, it will be mentioned in that post.
 
 ## Safety: toys and items for babies
 
