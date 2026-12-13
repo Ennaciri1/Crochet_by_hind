@@ -83,6 +83,10 @@ until that runs, `select("*")` simply returns no such field, the bio falls back 
 [AuthorBio](components/AuthorBio.tsx) renders nothing. Emptying the field in /admin hides the box — that is
 the intended switch, not a bug.
 
+`settings.instagram_url` works the same way: it ships as [supabase/add-instagram.sql](supabase/add-instagram.sql),
+the code falls back to the real profile until that runs, and `saveSettings` retries without the column on
+`PGRST204` so /admin keeps saving in the meantime. Instagram is in the footer and in the Organization `sameAs`.
+
 `subscribers` backs the email box at the bottom of every post
 ([SubscribeForm](components/SubscribeForm.tsx) → [newsletter/actions.ts](app/(site)/newsletter/actions.ts) →
 `/admin/subscribers`). Its RLS deliberately gives anon **insert only and no select**, so the mailing list can
@@ -203,6 +207,11 @@ without any inline script. It is an enhancement — with JavaScript off the phot
   [lib/retired-posts.json](lib/retired-posts.json) (old slug → closest live page). The post page consults that map
   only when no published post has the slug, so republishing restores the post with no code change. Don't move these
   into `next.config.ts` redirects: those win over a published post.
+- **Visual guides.** The text-only tutorials got diagrams drawn from their own numbers
+  ([scripts/visual-guides/make.mjs](scripts/visual-guides/make.mjs) → `content/visual-guides/*.png`), and the two
+  round-ups got each project's cover; [scripts/add-visual-guides.mjs](scripts/add-visual-guides.mjs) places them from
+  `docs/adsense/visual-guides.json` (dry run by default, `--apply` to write). Change a guide's numbers only together
+  with the post text. Done for AdSense's "low value content" refusals (2026-11-12 and 2026-12-13).
 - **Paid PDF previews** (an Etsy `/listing/` URL and an empty `pattern`) are listed on the home page by
   `getPdfPatternPosts()`.
 - **Fourthwall product links.** `posts.shop_url` (added by [supabase/add-shop-url.sql](supabase/add-shop-url.sql),
