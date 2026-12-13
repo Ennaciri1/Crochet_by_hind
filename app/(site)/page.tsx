@@ -133,9 +133,21 @@ export default async function HomePage() {
           <p className="empty">{featured ? "More free patterns are on the hook." : "No posts yet. Write your first one in /admin."}</p>
         )}
 
+        {tutorials.length > 0 && (
+          <section aria-labelledby="tutorials-title">
+            <div className="section-head">
+              <h2 id="tutorials-title">Crochet tutorials for beginners</h2>
+              <Link href="/category/tutorials">Browse all tutorials →</Link>
+            </div>
+            <PostGrid posts={tutorials} eager={0} />
+          </section>
+        )}
+
         {/* Paid patterns get their own labelled section, so a reader always knows
             which projects are free to read and which are PDFs sold on Etsy. Before
-            this, amigurumi and home decor previews had no link from the home page. */}
+            this, amigurumi and home decor previews had no link from the home page.
+            It comes after the free tutorials so the first screens of the home page
+            are free content: AdSense refused the site twice for "low value content". */}
         {pdfPatterns.length > 0 && (
           <section aria-labelledby="pdf-patterns-title" id="pdf-patterns">
             <div className="section-head">
@@ -149,16 +161,6 @@ export default async function HomePage() {
               the project, yarn and hook first; the pattern itself is a download from Etsy, not a finished item.
             </p>
             <PostGrid posts={pdfPatterns} eager={0} />
-          </section>
-        )}
-
-        {tutorials.length > 0 && (
-          <section aria-labelledby="tutorials-title">
-            <div className="section-head">
-              <h2 id="tutorials-title">Crochet tutorials for beginners</h2>
-              <Link href="/category/tutorials">Browse all tutorials →</Link>
-            </div>
-            <PostGrid posts={tutorials} eager={0} />
           </section>
         )}
 

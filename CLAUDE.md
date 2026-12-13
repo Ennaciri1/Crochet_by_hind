@@ -83,6 +83,11 @@ until that runs, `select("*")` simply returns no such field, the bio falls back 
 [AuthorBio](components/AuthorBio.tsx) renders nothing. Emptying the field in /admin hides the box — that is
 the intended switch, not a bug.
 
+`settings.instagram_url` and `settings.facebook_url` work the same way: they ship as
+[supabase/add-social-links.sql](supabase/add-social-links.sql), the code falls back to the real profiles until that
+runs, and `saveSettings` retries without both columns on `PGRST204` so /admin keeps saving in the meantime. Both are
+in the footer and in the Organization `sameAs`.
+
 `subscribers` backs the email box at the bottom of every post
 ([SubscribeForm](components/SubscribeForm.tsx) → [newsletter/actions.ts](app/(site)/newsletter/actions.ts) →
 `/admin/subscribers`). Its RLS deliberately gives anon **insert only and no select**, so the mailing list can
@@ -203,6 +208,14 @@ without any inline script. It is an enhancement — with JavaScript off the phot
   [lib/retired-posts.json](lib/retired-posts.json) (old slug → closest live page). The post page consults that map
   only when no published post has the slug, so republishing restores the post with no code change. Don't move these
   into `next.config.ts` redirects: those win over a published post.
+- **Visual guides.** The text-only tutorials got diagrams drawn from their own numbers
+  ([scripts/visual-guides/make.mjs](scripts/visual-guides/make.mjs) → `content/visual-guides/*.png`), and the two
+  round-ups got each project's cover; [scripts/add-visual-guides.mjs](scripts/add-visual-guides.mjs) places them from
+  `docs/adsense/visual-guides.json` (dry run by default, `--apply` to write). Change a guide's numbers only together
+  with the post text. Done for AdSense's "low value content" refusals (2026-11-12 and 2026-12-13).
+- **Her own photos** come from Instagram @crochet_henouda ([scripts/add-instagram-photos.mjs](scripts/add-instagram-photos.mjs)).
+  Check each post for Instagram's "AI content" label before calling a photo real: her 2023 posts are photos,
+  several 2026 ones (pumpkin coasters, mesh hats) are labelled AI.
 - **Paid PDF previews** (an Etsy `/listing/` URL and an empty `pattern`) are listed on the home page by
   `getPdfPatternPosts()`.
 - **Fourthwall product links.** `posts.shop_url` (added by [supabase/add-shop-url.sql](supabase/add-shop-url.sql),

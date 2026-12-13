@@ -1,0 +1,32 @@
+[
+  { "slug": "granny-square-cardigan-layout", "file": "cardigan-layout.png", "before": "## A Worked Example: the 54-Square Sunflower Cardigan",
+    "alt": "Diagram of the five panels of a granny square cardigan: a back 5 squares wide and 4 tall, two fronts 2 by 4, and two sleeves 3 by 3, 54 squares in all" },
+  { "slug": "how-to-join-granny-squares", "file": "join-in-strips.png", "before": "On a cardigan, join the squares into flat panels first",
+    "alt": "Diagram: first join granny squares into rows with short seams, then join the rows with two long continuous seams" },
+  { "slug": "us-vs-uk-crochet-terms", "file": "us-uk-stitch-heights.png", "before": "## How to Tell Which Terms a Pattern Uses",
+    "alt": "Chart of crochet stitch heights with their symbols: US single crochet is UK double crochet, US half double is UK half treble, US double is UK treble and US treble is UK double treble" },
+  { "slug": "crochet-hook-sizes-chart", "file": "hook-sizes.png", "before": "## Which Hook for Which Yarn Weight",
+    "alt": "Crochet hook sizes drawn as circles in proportion to their diameter, from 2.25 mm (US B-1) to 15 mm (US P/Q), with US and old UK sizes" },
+  { "slug": "how-to-read-a-crochet-pattern", "file": "read-a-pattern.png", "before": "## Stitch Counts: Your Best Friend",
+    "alt": "One crochet pattern line color-coded and explained: the round number, the repeat between asterisks, the stitches, the stitch count in parentheses, and a bracketed granny square corner" },
+  { "slug": "how-crochet-pdf-patterns-work", "file": "pdf-pages.png", "before": "## Free Pattern or PDF Pattern?",
+    "alt": "Three pages of the free Floppy Ear Bunny crochet PDF: the cover, the materials and US terms page, and the round-by-round tables with stitch counts" },
+
+  { "slug": "small-crochet-gifts", "coverOf": "free-crochet-christmas-tree-ornament-pattern", "after": "### Free Crochet Christmas Tree Ornament (free pattern)" },
+  { "slug": "small-crochet-gifts", "coverOf": "spiral-christmas-tree-ornament-free-crochet-pattern", "after": "### Spiral Christmas Tree Ornament (free pattern)" },
+  { "slug": "small-crochet-gifts", "coverOf": "candy-cane-curly-wreath-crochet-ornament", "after": "### Candy Cane Curly Wreath (PDF pattern)" },
+  { "slug": "small-crochet-gifts", "coverOf": "free-christmas-crochet-patterns", "after": "### Gingerbread Ornaments (free patterns)" },
+  { "slug": "small-crochet-gifts", "coverOf": "crochet-gingerbread-man-amigurumi", "after": "### Crochet Gingerbread Man (PDF pattern)" },
+  { "slug": "small-crochet-gifts", "coverOf": "crochet-motorcycle-keychain-pattern", "after": "### Crochet Motorcycle Keychain (PDF pattern)" },
+  { "slug": "small-crochet-gifts", "coverOf": "crochet-game-controller-pattern", "after": "### Crochet Game Controller Plushie (PDF pattern)" },
+  { "slug": "small-crochet-gifts", "coverOf": "crochet-pumpkin-coaster-step-by-step", "after": "### Pumpkin Coaster (free pattern)" },
+  { "slug": "small-crochet-gifts", "coverOf": "chunky-crochet-storage-basket-pattern", "after": "### Chunky Storage Basket (PDF pattern)" },
+  { "slug": "small-crochet-gifts", "coverOf": "crochet-bookmark-patterns", "after": "### Bookmarks and a Book Sleeve (PDF patterns)" },
+
+  { "slug": "easy-crochet-projects-for-beginners", "coverOf": "crochet-pumpkin-coaster-step-by-step", "after": "## 2. A Pumpkin Coaster" },
+  { "slug": "easy-crochet-projects-for-beginners", "coverOf": "free-crochet-christmas-tree-ornament-pattern", "after": "## 3. A Granny Stitch Christmas Tree Ornament" },
+  { "slug": "easy-crochet-projects-for-beginners", "coverOf": "spiral-christmas-tree-ornament-free-crochet-pattern", "after": "## 4. A Spiral Tree Ornament" },
+  { "slug": "easy-crochet-projects-for-beginners", "coverOf": "candy-cane-curly-wreath-crochet-ornament", "after": "## 5. A Candy Cane Curly Wreath" },
+  { "slug": "easy-crochet-projects-for-beginners", "coverOf": "crochet-bucket-hat-ideas", "after": "## 7. A Chunky Basket or a Bucket Hat" },
+  { "slug": "easy-crochet-projects-for-beginners", "coverOf": "floppy-ear-bunny-crochet-pattern", "after": "## 8. Your First Small Amigurumi" }
+]
