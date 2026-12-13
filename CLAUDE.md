@@ -213,6 +213,9 @@ without any inline script. It is an enhancement — with JavaScript off the phot
   round-ups got each project's cover; [scripts/add-visual-guides.mjs](scripts/add-visual-guides.mjs) places them from
   `docs/adsense/visual-guides.json` (dry run by default, `--apply` to write). Change a guide's numbers only together
   with the post text. Done for AdSense's "low value content" refusals (2026-11-12 and 2026-12-13).
+- **Her own photos** come from Instagram @crochet_henouda ([scripts/add-instagram-photos.mjs](scripts/add-instagram-photos.mjs)).
+  Check each post for Instagram's "AI content" label before calling a photo real: her 2023 posts are photos,
+  several 2026 ones (pumpkin coasters, mesh hats) are labelled AI.
 - **Paid PDF previews** (an Etsy `/listing/` URL and an empty `pattern`) are listed on the home page by
   `getPdfPatternPosts()`.
 - **Fourthwall product links.** `posts.shop_url` (added by [supabase/add-shop-url.sql](supabase/add-shop-url.sql),
