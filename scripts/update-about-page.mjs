@@ -44,6 +44,12 @@ const changes = [
     replace:
       "- Beginner-friendly tutorials, from hook sizes to reading a pattern\n- Charts and diagrams: hook sizes, US and UK stitch names, granny square cardigan layouts\n",
   },
+  {
+    why: "the Facebook page",
+    find: "share your finished projects on [Pinterest](https://www.pinterest.com/crochetbyhenouda/), or send me",
+    replace:
+      "share your finished projects on [Pinterest](https://www.pinterest.com/crochetbyhenouda/), follow along on [Facebook](https://www.facebook.com/crochetbyhenouda/), or send me",
+  },
 ];
 
 const { data: page, error } = await supabase.from("pages").select("slug, content").eq("slug", "about").maybeSingle();

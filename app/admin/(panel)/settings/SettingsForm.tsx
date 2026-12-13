@@ -64,6 +64,10 @@ export default function SettingsForm({ site }: { site: SiteSettings }) {
             <label htmlFor="instagram_url">Instagram URL</label>
             <input id="instagram_url" name="instagram_url" type="url" defaultValue={site.instagram} />
           </div>
+          <div className="field">
+            <label htmlFor="facebook_url">Facebook URL</label>
+            <input id="facebook_url" name="facebook_url" type="url" defaultValue={site.facebook} />
+          </div>
         </section>
 
         <section className="panel">

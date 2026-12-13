@@ -44,6 +44,13 @@ export default function Footer({ site, categories }: { site: SiteSettings; categ
                   </a>
                 </li>
               )}
+              {site.facebook && (
+                <li>
+                  <a href={site.facebook} target="_blank" rel="noopener">
+                    Facebook
+                  </a>
+                </li>
+              )}
               <li>
                 <a href="/feed.xml">RSS feed</a>
               </li>
