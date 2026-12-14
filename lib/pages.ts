@@ -40,7 +40,13 @@ I love seeing what you make! Share your finished projects on [Pinterest](https:/
 - **Mailing list:** if you sign up through the form at the end of a pattern, we store the first name and email address you give us, together with the post you signed up from, so we can send you new patterns.
 - **Log data:** our hosting provider automatically records technical information such as your IP address, browser type and the pages you visit, for security and performance.
 - **Visitor statistics:** we count visits with Vercel Web Analytics to learn which patterns are popular. It uses no cookies and does not identify you: visits are counted anonymously, as totals by page, country, device and referring website.
-- **Cookies:** small files that may be stored on your device by our advertising partner if ads are enabled (see below).
+- **Cookies:** small files stored on your device by Google Analytics and, if ads are enabled, by our advertising partner (see below).
+
+## Google Analytics
+
+We use Google Analytics 4, loaded through Google Tag Manager, to understand how visitors find and use the patterns: the pages viewed, scrolling, clicks on links to other sites and searches on this site. Google Analytics uses cookies (such as \`_ga\`) and records information such as your approximate location, device, browser and the page you came from. We never send your name or email address to Google Analytics. Google processes this information as described in [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites).
+
+For visitors in the European Economic Area, the United Kingdom and Switzerland, analytics cookies stay off unless you agree to them in a consent message. Anywhere, you can opt out with the [Google Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
 
 ## Advertising and Google AdSense cookies
 
@@ -61,6 +67,7 @@ If personalized ads are served to visitors in the European Economic Area, the Un
 - To answer your messages
 - To send you new patterns, but only if you signed up for them
 - To keep the site secure and working well
+- To see which patterns and pages are useful, through visitor statistics
 - To show ads that keep the patterns free
 
 ## The mailing list

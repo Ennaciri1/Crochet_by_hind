@@ -43,7 +43,12 @@ export type SiteSettings = {
   adsenseSlotInArticle: string;
   adsenseSlotDisplay: string;
   adsEnabled: boolean;
+  /** Google Tag Manager container ("GTM-…"); empty switches it off. See components/GoogleTagManager.tsx. */
+  gtmId: string;
 };
+
+/** What a Tag Manager container id looks like. It is written into an inline script, so nothing else may pass. */
+export const GTM_ID_PATTERN = /^GTM-[A-Z0-9]{4,12}$/;
 
 const envDefaults: SiteSettings = {
   name: process.env.NEXT_PUBLIC_SITE_NAME || "My Crochet Blog",
@@ -61,6 +66,8 @@ const envDefaults: SiteSettings = {
   adsenseSlotInArticle: process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE || "",
   adsenseSlotDisplay: process.env.NEXT_PUBLIC_ADSENSE_SLOT_DISPLAY || "",
   adsEnabled: true,
+  // The owner's container, so Analytics runs even before supabase/add-gtm-id.sql has added the setting.
+  gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-TRG4RBLV",
 };
 
 /** Site-wide settings, editable from /admin/settings. Cached per-request. */
@@ -85,6 +92,8 @@ export const getSiteSettings = cache(async (): Promise<SiteSettings> => {
     adsenseSlotInArticle: data.adsense_slot_in_article || "",
     adsenseSlotDisplay: data.adsense_slot_display || "",
     adsEnabled: data.ads_enabled ?? true,
+    // undefined = the column does not exist yet (use the default); "" = switched off in /admin.
+    gtmId: data.gtm_id ?? envDefaults.gtmId,
   };
 });
 

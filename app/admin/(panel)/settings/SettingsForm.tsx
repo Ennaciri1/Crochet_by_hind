@@ -104,6 +104,17 @@ export default function SettingsForm({ site }: { site: SiteSettings }) {
           </div>
         </section>
 
+        <section className="panel">
+          <h2>Google Analytics</h2>
+          <div className="field">
+            <label htmlFor="gtm_id">Google Tag Manager container id</label>
+            <input id="gtm_id" name="gtm_id" type="text" placeholder="GTM-ABC1234" defaultValue={site.gtmId} />
+            <p className="hint">
+              Loads Google Analytics on the public pages (never in /admin). Leave it empty to switch Analytics off.
+            </p>
+          </div>
+        </section>
+
         <div className="button-row">
           <button className="btn btn-primary" type="submit" disabled={pending}>
             {pending ? "Saving…" : "Save settings"}
