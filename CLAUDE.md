@@ -216,6 +216,9 @@ without any inline script. It is an enhancement — with JavaScript off the phot
 - **Her own photos** come from Instagram @crochet_henouda ([scripts/add-instagram-photos.mjs](scripts/add-instagram-photos.mjs)).
   Check each post for Instagram's "AI content" label before calling a photo real: her 2023 posts are photos,
   several 2026 ones (pumpkin coasters, mesh hats) are labelled AI.
+- **Popular crochet patterns** ([PopularPatterns.tsx](components/PopularPatterns.tsx)) is a hand-picked row of home page
+  links to the posts Search Console shows people finding, labelled with the searched words. Review it against
+  Search Console → Pages every few months (last: 2026-12-14, see docs/seo/SEO_WORKLOG.md).
 - **Paid PDF previews** (an Etsy `/listing/` URL and an empty `pattern`) are listed on the home page by
   `getPdfPatternPosts()`.
 - **Fourthwall product links.** `posts.shop_url` (added by [supabase/add-shop-url.sql](supabase/add-shop-url.sql),

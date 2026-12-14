@@ -37,7 +37,8 @@ export default function HomeAboutAndFaq({ siteName, author }: { siteName: string
             <p>
               Posts in <Link href="/category/free-patterns">Free patterns</Link> include the complete instructions, free
               to read here. Posts in the printable PDF section are previews of paid patterns: they show the project,
-              yarn and hook, and the full instructions are sold as a PDF on Etsy.
+              yarn and hook, and the full instructions are sold as a PDF in the <Link href="/shop">pattern shop</Link>{" "}
+              or on Etsy.
             </p>
           </div>
         </details>
@@ -45,8 +46,8 @@ export default function HomeAboutAndFaq({ siteName, author }: { siteName: string
           <summary>What do I get when I buy a PDF pattern?</summary>
           <div>
             <p>
-              A digital file with the written crochet instructions, not a finished crochet item. Etsy handles the
-              payment and the download, and nothing is shipped. Read the preview first to check the yarn, hook and
+              A digital file with the written crochet instructions, not a finished crochet item. The shop (Fourthwall)
+              or Etsy handles the payment and the download, and nothing is shipped. Read the preview first to check the yarn, hook and
               skill level, and see <Link href="/blog/how-crochet-pdf-patterns-work">how crochet PDF patterns work</Link>{" "}
               for downloading and printing.
             </p>

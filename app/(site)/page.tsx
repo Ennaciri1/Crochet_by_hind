@@ -7,6 +7,7 @@ import CoverImage from "@/components/CoverImage";
 import FourthwallProducts from "@/components/FourthwallProducts";
 import HomeAboutAndFaq from "@/components/HomeAboutAndFaq";
 import JsonLd from "@/components/JsonLd";
+import PopularPatterns from "@/components/PopularPatterns";
 import { PostGrid } from "@/components/PostCard";
 import YarnBall from "@/components/YarnBall";
 import { getCategories, getCategory, yarnVars } from "@/lib/categories";
@@ -75,16 +76,17 @@ export default async function HomePage() {
               Free easy <span className="hl">crochet patterns</span> and tutorials
             </h1>
             <p className="hero-lede">
-              Happy little things to make with yarn and a hook: granny square cardigans, amigurumi friends, Christmas
-              ornaments and colorful pieces for your home. Read the free patterns here, or get ad-free PDFs on Etsy.
+              Happy little things to make with yarn and a hook, all in US crochet terms: granny square cardigans,
+              amigurumi friends, Christmas ornaments and colorful pieces for your home. Read the free patterns and
+              beginner tutorials here, or get ad-free printable PDFs from the pattern shop.
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary" href="/category/free-patterns">
                 Browse free patterns
               </Link>
-              <a className="btn" href={site.etsy} target="_blank" rel="noopener">
-                Ad-free PDFs on Etsy
-              </a>
+              <Link className="btn" href="/shop">
+                Ad-free PDF patterns
+              </Link>
             </div>
           </div>
 
@@ -122,6 +124,8 @@ export default async function HomePage() {
 
         <CategoryTiles categories={categories} />
 
+        <PopularPatterns />
+
         <div className="section-head">
           <h2>Free crochet patterns with complete instructions</h2>
           <Link href="/category/free-patterns">Browse all free patterns →</Link>
@@ -144,7 +148,7 @@ export default async function HomePage() {
         )}
 
         {/* Paid patterns get their own labelled section, so a reader always knows
-            which projects are free to read and which are PDFs sold on Etsy. Before
+            which projects are free to read and which are paid PDFs. Before
             this, amigurumi and home decor previews had no link from the home page.
             It comes after the free tutorials so the first screens of the home page
             are free content: AdSense refused the site twice for "low value content". */}
@@ -152,13 +156,12 @@ export default async function HomePage() {
           <section aria-labelledby="pdf-patterns-title" id="pdf-patterns">
             <div className="section-head">
               <h2 id="pdf-patterns-title">Printable PDF crochet patterns</h2>
-              <a href={site.etsy} target="_blank" rel="noopener">
-                Visit the Etsy shop →
-              </a>
+              <Link href="/shop">Visit the pattern shop →</Link>
             </div>
             <p className="section-lede">
               Amigurumi, Christmas decor and wearables with full instructions in a paid digital PDF. Each preview shows
-              the project, yarn and hook first; the pattern itself is a download from Etsy, not a finished item.
+              the project, yarn and hook first; the pattern itself is a digital download from the pattern shop or
+              Etsy, not a finished item.
             </p>
             <PostGrid posts={pdfPatterns} eager={0} />
           </section>

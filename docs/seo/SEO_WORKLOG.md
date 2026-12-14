@@ -91,3 +91,31 @@ Still open (owner):
 - The service-role key was not used by Claude; scripts that write to the database are run by the owner.
 - Keyword volumes are the Ahrefs free-tool bands from 2026-11-05 (Keyword Planner is unavailable while the Google
   Ads account is in setup). Autocomplete checks are from 2026-12-12.
+
+## 2026-12-14 — Home page keywords from Search Console
+
+Search Console, 90 days to 2026-12-14 (URL-prefix property): 37 clicks, 966 impressions, average position 15.7,
+106 queries. The home page had 43 impressions (position 6.1) and almost all of its queries were hidden as rare; it
+does not rank yet for "free easy crochet patterns". The impressions sit on posts, mostly on page 2–3:
+
+| Page | Impressions | Position | Main queries |
+| --- | --- | --- | --- |
+| sunflower-granny-square-crochet-cardigan | 154 | 11.3 | sunflower cardigan crochet, sunflower granny square cardigan |
+| crochet-strawberry-plush-pattern | 145 | 12.8 | crochet strawberry plush, strawberry plush crochet pattern |
+| hooded-duster-cardigan-crochet-pattern | 93 | 17.8 | hooded duster cardigan |
+| crochet-hexagon-cardigan-ideas-for-fall | 83 | 19.1 | hexagon granny square cardigan |
+| free-crochet-christmas-tree-ornament-pattern | 46 | 4.0 | christmas tree ornament crochet pattern (free) |
+| crochet-game-controller-pattern | 40 | 7.7 | crochet gaming controller, crochet controller |
+| crochet-hook-sizes-chart | 35 | 36.1 | american crochet needle sizes |
+| crochet-gingerbread-man-amigurumi | 33 | 19.5 | crochet gingerbread man |
+
+Changes (branch `seo/home-popular-patterns`):
+
+- `components/PopularPatterns.tsx`: a "Popular crochet patterns" row of links under the category tiles, each labelled
+  with the searched words. Five of the nine pages had no link from the home page.
+- Hero text, PDF section and home FAQ no longer say PDFs are sold only on Etsy; they name the pattern shop.
+- Home meta description (settings, applied live with `scripts/update-home-description.mjs`) names the sunflower
+  granny square cardigan and Christmas tree ornaments.
+- `seo:check` on the local build: 0 errors, 0 warnings.
+
+Re-check the list against Search Console → Pages in February.
