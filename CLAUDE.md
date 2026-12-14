@@ -249,6 +249,15 @@ as "Not found". The bare domain `crochethenouda.com` is connected to Production 
 domain redirect): `redirects()` in `next.config.ts` sends every path except `/ads.txt` to www, so AdSense
 reads ads.txt on the registered domain without a redirect. Don't turn the Vercel redirect back on.
 
+**Google Analytics** comes through Google Tag Manager ([GoogleTagManager.tsx](components/GoogleTagManager.tsx), in the
+public layout only). The container id is `settings.gtm_id` (/admin → Settings; empty = off), added by
+[supabase/add-gtm-id.sql](supabase/add-gtm-id.sql); until that runs, `lib/site.ts` falls back to `GTM-TRG4RBLV` and
+`saveSettings` drops the column on `PGRST204` and says which file to run. The id is written into an inline script, so it
+must match `GTM_ID_PATTERN`. Before gtm.js loads, Consent Mode defaults to "denied" in the EEA, the UK and Switzerland
+(Analytics there runs without cookies); AdSense's Google-certified consent message updates those signals once it is
+switched on. The privacy policy describes exactly this ([scripts/add-analytics-to-privacy.mjs](scripts/add-analytics-to-privacy.mjs));
+change the two together. Don't add tags that set cookies outside GTM's consent checks: a Pinterest Tag was removed for that.
+
 ## Bulk import (`/admin/import`)
 
 The largest and trickiest subsystem: [ImportForm.tsx](app/admin/(panel)/import/ImportForm.tsx) (~1.6k lines,

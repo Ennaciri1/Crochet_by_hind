@@ -15,6 +15,7 @@ import {
   parseTags,
   publicationIssue,
 } from "@/lib/post-fields";
+import { GTM_ID_PATTERN } from "@/lib/site";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { parseFaq } from "@/lib/utils";
 
@@ -413,24 +414,44 @@ export async function saveSettings(_prev: FormState, formData: FormData): Promis
     adsense_client: text(formData, "adsense_client", 100),
     adsense_slot_in_article: text(formData, "adsense_slot_in_article", 100),
     adsense_slot_display: text(formData, "adsense_slot_display", 100),
+    gtm_id: text(formData, "gtm_id", 40).toUpperCase(),
   };
-
-  const { error } = await supabase.from("settings").update(settings).eq("id", 1);
-  if (error?.code === "PGRST204") {
-    // The instagram_url and facebook_url columns were added after the first deploy.
-    // Until supabase/add-social-links.sql has run, save everything else and say why.
-    const { instagram_url: _instagram, facebook_url: _facebook, ...rest } = settings;
-    const retry = await supabase.from("settings").update(rest).eq("id", 1);
-    if (retry.error) return { error: friendlyError(retry.error.code, retry.error.message) };
-    refreshPublicPages();
+  if (settings.gtm_id && !GTM_ID_PATTERN.test(settings.gtm_id)) {
     return {
       error:
-        "Everything was saved except the Instagram and Facebook links. To make them editable, open Supabase → SQL Editor, paste the file supabase/add-social-links.sql and click Run.",
+        "The Google Tag Manager id should look like GTM-ABC1234. Copy it from tagmanager.google.com (top of the page, next to Workspace), or leave the field empty to switch Analytics off.",
     };
+  }
+
+  // These columns were added after the first deploy, each by its own SQL file. Until that
+  // file has run, the API rejects the whole save (PGRST204) and names the missing column:
+  // drop it, save everything else, and say which file to run.
+  const lateColumns: Record<string, { label: string; file: string }> = {
+    instagram_url: { label: "the Instagram link", file: "supabase/add-social-links.sql" },
+    facebook_url: { label: "the Facebook link", file: "supabase/add-social-links.sql" },
+    gtm_id: { label: "the Google Tag Manager id", file: "supabase/add-gtm-id.sql" },
+  };
+  const payload: Record<string, unknown> = { ...settings };
+  const skipped: string[] = [];
+  let { error } = await supabase.from("settings").update(payload).eq("id", 1);
+  while (error?.code === "PGRST204") {
+    const message = error.message ?? "";
+    const column = Object.keys(lateColumns).find((c) => c in payload && message.includes(`'${c}'`));
+    if (!column) break;
+    delete payload[column];
+    skipped.push(column);
+    ({ error } = await supabase.from("settings").update(payload).eq("id", 1));
   }
   if (error) return { error: friendlyError(error.code, error.message) };
 
   refreshPublicPages();
+  if (skipped.length) {
+    const labels = skipped.map((c) => lateColumns[c].label).join(" and ");
+    const files = [...new Set(skipped.map((c) => lateColumns[c].file))].join(" and then the file ");
+    return {
+      error: `Everything was saved except ${labels}. To make ${skipped.length > 1 ? "them" : "it"} editable, open Supabase → SQL Editor, paste the file ${files} and click Run.`,
+    };
+  }
   return { ok: true };
 }
 
