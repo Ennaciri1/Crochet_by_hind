@@ -119,3 +119,22 @@ Changes (branch `seo/home-popular-patterns`):
 - `seo:check` on the local build: 0 errors, 0 warnings.
 
 Re-check the list against Search Console → Pages in February.
+
+### Same day: indexing report and two on-page fixes
+
+Search Console → Pages (last update 2026-12-11): 39 indexed, 19 not indexed.
+
+- *Crawled, currently not indexed* (13): the 8 posts published on 2026-12-12 (crawled that day, before most of them
+  were improved on 12-13 and 12-14), plus fonts, the feed and the share image, which never need indexing.
+- *Not found* (2) and *noindex* (1): the old drafts now redirected by lib/retired-posts.json, and
+  /category/home-decor from when it was empty (indexable now). *Blocked by robots.txt* (2): /search, on purpose.
+
+Applied live with `scripts/seo-gnome-and-hook-chart.mjs`:
+
+- Gnome door hanger: the retired Scandinavian gnome page (7 clicks, the most of any page) redirects here, so the
+  post now says it is a Scandinavian-style gnome (intro sentence, SEO title "Christmas Gnome Crochet Pattern:
+  Scandinavian Door Hanger", description).
+- Hook sizes chart: FAQ answers for "F hook in mm" and "American crochet hook sizes", queries it showed for.
+
+Titles changed on 12-12 and 12-13 were left alone so Google can measure them first.
+Next: request indexing (URL Inspection) for the 8 posts above, now that they are improved.
