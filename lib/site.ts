@@ -61,7 +61,7 @@ const envDefaults: SiteSettings = {
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/crochet_henouda/",
   facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/crochetbyhenouda/",
   description:
-    "Free easy crochet patterns and tutorials in US terms: granny square cardigans, amigurumi, Christmas ornaments and home decor, plus printable PDFs on Etsy.",
+    "Free easy crochet patterns and tutorials in US terms: a sunflower granny square cardigan, Christmas tree ornaments, amigurumi, home decor and PDF patterns.",
   adsenseClient: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "",
   adsenseSlotInArticle: process.env.NEXT_PUBLIC_ADSENSE_SLOT_IN_ARTICLE || "",
   adsenseSlotDisplay: process.env.NEXT_PUBLIC_ADSENSE_SLOT_DISPLAY || "",

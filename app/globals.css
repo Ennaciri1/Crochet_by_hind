@@ -769,7 +769,8 @@ textarea:focus { border-color: var(--accent); }
   color: var(--muted);
   margin: 0 0 0.6rem;
 }
-.toc ul {
+.toc ul,
+.popular ul {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -777,7 +778,8 @@ textarea:focus { border-color: var(--accent); }
   padding: 0;
   margin: 0;
 }
-.toc a {
+.toc a,
+.popular a {
   display: inline-flex;
   align-items: center;
   min-height: 38px;
@@ -790,7 +792,11 @@ textarea:focus { border-color: var(--accent); }
   color: var(--ink-soft);
   text-decoration: none;
 }
-.toc a:hover { border-color: var(--accent); color: var(--accent); }
+.toc a:hover,
+.popular a:hover { border-color: var(--accent); color: var(--accent); }
+/* Home page "Popular crochet patterns": the same pills as the table of contents. */
+.popular { margin: 1.6rem 0 2.2rem; }
+.popular h2 { font-size: 1.05rem; margin: 0 0 0.7rem; }
 
 .prose {
   font-size: clamp(1.0625rem, 2.6vw, 1.12rem);

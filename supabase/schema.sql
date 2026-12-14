@@ -69,7 +69,7 @@ create table if not exists public.settings (
   pinterest_url           text not null default 'https://www.pinterest.com',
   instagram_url           text not null default '',
   facebook_url            text not null default '',
-  description             text not null default 'Free easy crochet patterns and tutorials in US terms: granny square cardigans, amigurumi, Christmas ornaments and home decor, plus printable PDFs on Etsy.',
+  description             text not null default 'Free easy crochet patterns and tutorials in US terms: a sunflower granny square cardigan, Christmas tree ornaments, amigurumi, home decor and PDF patterns.',
   ads_enabled             boolean not null default true,
   adsense_client          text not null default '',
   adsense_slot_in_article text not null default '',
