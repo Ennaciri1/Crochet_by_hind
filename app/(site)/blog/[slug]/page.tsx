@@ -217,7 +217,11 @@ export default async function PostPage({ params }: Props) {
         )}
         <p className="post-meta">
           <span>
-            By <strong>{site.author}</strong>
+            {/* The byline leads to the About page, so readers and Google can see who writes the patterns. */}
+            By{" "}
+            <Link href="/about" rel="author" className="post-author">
+              <strong>{site.author}</strong>
+            </Link>
           </span>
           <span>
             Published <time dateTime={post.published_at ?? undefined}>{formatDate(post.published_at)}</time>

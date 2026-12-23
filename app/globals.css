@@ -730,6 +730,10 @@ textarea:focus { border-color: var(--accent); }
   margin-bottom: 1.4rem;
 }
 .post-meta strong { color: var(--ink-soft); font-weight: 600; }
+.post-author { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+@media (hover: hover) {
+  .post-author:hover { text-decoration-color: currentColor; }
+}
 
 /* The cover is a portrait crop, but capped so it never eats a whole screen. */
 .post-cover {
