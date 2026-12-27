@@ -5,6 +5,18 @@ const PAGE_SIZE = 24;
 const CATALOG_URL = "https://storefront-api.fourthwall.com/v1/collections/all/products";
 const FOURTHWALL_IMAGE_HOST = "imgproxy.fourthwall.dev";
 
+/**
+ * Products kept off this site although they are still on Fourthwall, by slug.
+ * Decided by the owner on 2026-12-27, who is sorting them out in Fourthwall:
+ * - the Babydoll Bunny is the same design the blog gives away free (floppy-ear-bunny post);
+ * - the Hearthside gnome is a knitting pattern, its post stays a draft, and Christmas is over.
+ * Remove a line to show that product on /shop again.
+ */
+const HIDDEN_PRODUCT_SLUGS = new Set([
+  "babydoll-bunny-in-a-dress-amigurumi-crochet-pattern-pdf",
+  "hearthside-shelf-gnome-knitting-pattern",
+]);
+
 type StorefrontProduct = {
   name: string;
   slug: string;
@@ -96,7 +108,8 @@ export async function getFourthwallProducts(page = 1): Promise<{
 
     const products = data.results.flatMap((product) => {
       if (product?.access?.type !== "PUBLIC" || typeof product.name !== "string" ||
-          !product.name.trim() || typeof product.slug !== "string" || !/^[a-z0-9-]+$/.test(product.slug)) return [];
+          !product.name.trim() || typeof product.slug !== "string" || !/^[a-z0-9-]+$/.test(product.slug) ||
+          HIDDEN_PRODUCT_SLUGS.has(product.slug)) return [];
       const prices = usdPrices(product.variants);
       return [{
         name: product.name,

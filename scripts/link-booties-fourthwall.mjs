@@ -14,9 +14,11 @@
  *
  * It adds one line under "## Get the Daisy Baby Booties Pattern", the same wording as the book sleeve post.
  * The anchor sentence must appear exactly once, so a post edited in /admin since is skipped rather than
- * guessed at. Running it twice is safe.
+ * guessed at. Running it twice is safe. Before writing, the old content is saved to
+ * backups/posts/ (kept out of git), so the change can be undone by pasting it back.
  */
 import { createClient } from "@supabase/supabase-js";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const APPLY = process.argv.includes("--apply");
 const SLUG = "daisy-baby-booties-crochet-pattern";
@@ -40,12 +42,21 @@ if (post.content.split(ANCHOR).length !== 2) {
   process.exit(1);
 }
 
-const content = post.content.replace(ANCHOR, `${ANCHOR}\n\n${LINE}`);
+// Same line endings as the rest of the post (it was saved from Windows, with CRLF).
+const eol = post.content.includes("\r\n") ? "\r\n" : "\n";
+const content = post.content.replace(ANCHOR, `${ANCHOR}${eol}${eol}${LINE}`);
 console.log(`${SLUG}: add under "Get the Daisy Baby Booties Pattern":\n  ${LINE}`);
 if (!APPLY) {
   console.log("\nDry run. Add --apply to write it.");
   process.exit(0);
 }
+
+// Keep the content as it was, so the change can be undone.
+const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+mkdirSync("backups/posts", { recursive: true });
+const backup = `backups/posts/${SLUG}-${stamp}.json`;
+writeFileSync(backup, JSON.stringify({ slug: SLUG, id: post.id, updated_at: post.updated_at, content: post.content }, null, 2));
+console.log(`Backup of the old content: ${backup}`);
 
 // Only if nobody saved the post in the meantime.
 const { data: saved, error: writeError } = await supabase
