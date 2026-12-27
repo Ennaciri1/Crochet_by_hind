@@ -9,6 +9,7 @@ import { getCategories } from "@/lib/categories";
 import { getPostsPage } from "@/lib/posts";
 import { organizationSchema } from "@/lib/schema";
 import { absoluteUrl, getSiteSettings, siteOpenGraph } from "@/lib/site";
+import { modifiedDate } from "@/lib/utils";
 
 /**
  * The blog index: every published post, newest first, shared by /blog (page 1)
@@ -65,7 +66,7 @@ export default async function BlogListing({ page }: { page: number }) {
             headline: p.title,
             url: absoluteUrl(`/blog/${p.slug}`),
             datePublished: p.published_at,
-            dateModified: p.updated_at,
+            dateModified: modifiedDate(p),
             ...(p.cover_url ? { image: absoluteUrl(p.cover_url) } : {}),
           })),
         }}

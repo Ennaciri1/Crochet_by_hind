@@ -21,7 +21,7 @@ import { getAllPublishedSlugs, getPostBySlug, getRelatedPosts } from "@/lib/post
 import { retiredPostTarget } from "@/lib/redirects";
 import { authorSchema, organizationSchema, toIsoDuration } from "@/lib/schema";
 import { absoluteUrl, getSiteSettings, siteOpenGraph } from "@/lib/site";
-import { formatDate } from "@/lib/utils";
+import { formatDate, modifiedDate } from "@/lib/utils";
 
 export const revalidate = 300; // ISR: rebuild at most every 5 minutes
 
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       publishedTime: post.published_at ?? undefined,
-      modifiedTime: post.updated_at,
+      modifiedTime: modifiedDate(post),
       authors: [site.author],
       tags: post.tags,
       // Without a cover photo the site's default picture stays.
@@ -95,8 +95,10 @@ export default async function PostPage({ params }: Props) {
   const related = await getRelatedPosts(post.category, post.id);
   const url = absoluteUrl(`/blog/${post.slug}`);
   const image = post.cover_url ? absoluteUrl(post.cover_url) : undefined;
+  // Never before the publish date: a scheduled post is saved days ahead of it.
+  const modified = modifiedDate(post);
   const wasUpdated =
-    post.published_at && new Date(post.updated_at).getTime() - new Date(post.published_at).getTime() > 86_400_000;
+    post.published_at && new Date(modified).getTime() - new Date(post.published_at).getTime() > 86_400_000;
 
   const pinterestUrl =
     "https://www.pinterest.com/pin/create/button/?" +
@@ -117,7 +119,7 @@ export default async function PostPage({ params }: Props) {
     author,
     publisher: organizationSchema(site),
     datePublished: post.published_at,
-    dateModified: post.updated_at,
+    dateModified: modified,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     ...(category ? { articleSection: category.name } : {}),
     ...(post.tags.length ? { keywords: post.tags.join(", ") } : {}),
@@ -169,7 +171,7 @@ export default async function PostPage({ params }: Props) {
           .map((text, i) => ({ "@type": "HowToStep", position: i + 1, text, url: `${url}#pattern` })),
         author,
         datePublished: post.published_at,
-        dateModified: post.updated_at,
+        dateModified: modified,
       }
     : null;
 
@@ -228,7 +230,7 @@ export default async function PostPage({ params }: Props) {
           </span>
           {wasUpdated && (
             <span>
-              Updated <time dateTime={post.updated_at}>{formatDate(post.updated_at)}</time>
+              Updated <time dateTime={modified}>{formatDate(modified)}</time>
             </span>
           )}
           <span>{minutes} min read</span>

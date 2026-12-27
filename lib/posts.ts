@@ -176,6 +176,7 @@ export async function searchPosts(q: string): Promise<PostSummary[]> {
 
 export type PublishedSlug = {
   slug: string;
+  published_at: string | null;
   updated_at: string;
   category: string;
   cover_url: string | null;
@@ -183,7 +184,7 @@ export type PublishedSlug = {
 
 /** Every published slug, date and cover photo, for the sitemap and static generation. */
 export async function getAllPublishedSlugs(): Promise<PublishedSlug[]> {
-  const query = publishedQuery("slug, updated_at, category, cover_url");
+  const query = publishedQuery("slug, published_at, updated_at, category, cover_url");
   if (!query) return [];
   const { data } = await query.order("published_at", { ascending: false }).limit(5000);
   return (data as unknown as PublishedSlug[]) ?? [];

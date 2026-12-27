@@ -12,6 +12,18 @@ export function formatDate(iso: string | null | undefined) {
 }
 
 /**
+ * When a post last changed, as shown to readers and search engines: never
+ * earlier than its publication date. A post scheduled ahead is saved (its
+ * updated_at) days before its publish date arrives, and a dateModified that
+ * comes before datePublished is a contradiction Google reports. Every page,
+ * the sitemap and the JSON-LD read the date through here.
+ */
+export function modifiedDate(post: { published_at: string | null; updated_at: string }): string {
+  if (!post.published_at) return post.updated_at;
+  return new Date(post.updated_at).getTime() > new Date(post.published_at).getTime() ? post.updated_at : post.published_at;
+}
+
+/**
  * Admin FAQ text → list of questions.
  * Format (blocks separated by a blank line):
  *   Q: Can I use acrylic yarn?

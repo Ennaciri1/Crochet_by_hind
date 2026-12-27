@@ -134,16 +134,26 @@ export function shopLinksInContent(markdown: string | null | undefined): string[
   return [...new Set(found.map((u) => u.replace(/\/$/, "")))].filter((u) => isFourthwallProductUrl(u));
 }
 
-/** Every public product across all catalog pages. Cached for the request, and the fetch for 5 minutes. */
-export const getAllFourthwallProducts = cache(async (): Promise<ShopProduct[]> => {
+/**
+ * Every public product across all catalog pages, and whether a request failed
+ * on the way (the products read before the failure are kept). Cached for the
+ * request, and each fetch for 5 minutes.
+ */
+export const getFourthwallCatalog = cache(async (): Promise<{ products: ShopProduct[]; unavailable: boolean }> => {
   const all: ShopProduct[] = [];
   for (let page = 1; page <= 10; page++) {
-    const { products, hasNext } = await getFourthwallProducts(page);
+    const { products, hasNext, unavailable } = await getFourthwallProducts(page);
+    if (unavailable) return { products: all, unavailable: true };
     all.push(...products);
     if (!hasNext) break;
   }
-  return all;
+  return { products: all, unavailable: false };
 });
+
+/** Every public product across all catalog pages. */
+export async function getAllFourthwallProducts(): Promise<ShopProduct[]> {
+  return (await getFourthwallCatalog()).products;
+}
 
 /** The live catalog entry (name, price, photo) behind a product link, or null if it is gone or hidden. */
 export async function findFourthwallProduct(url: string): Promise<ShopProduct | null> {
