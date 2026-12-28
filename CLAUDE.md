@@ -104,7 +104,10 @@ read through a `react`-`cache`d getter with a **hardcoded fallback** used before
 are duplicated in `schema.sql`'s seed block — change both together.
 
 Draft/scheduled posts: RLS exposes a post only when `status = 'published' AND published_at <= now()`, so a future
-date schedules it and it appears within the ISR window with no cron.
+date schedules it and it appears within the ISR window with no cron. Such a post is saved (`updated_at`) days
+before its publish date, so every "last modified" date shown to readers or search engines (JSON-LD, Open Graph,
+"Updated", sitemap) goes through `modifiedDate()` in [lib/utils.ts](lib/utils.ts), which never returns a date before
+`published_at`. `seo:check` fails on a JSON-LD dateModified earlier than datePublished.
 
 ## Caching and revalidation
 
@@ -123,6 +126,11 @@ both `media:content` and the description.
 carry, so it never regenerated — observed frozen for seven hours with new posts missing. A sitemap costs one
 indexed query and crawlers fetch it rarely, so correctness beats caching here. This also covers posts added by
 `npm run import:posts`, which runs outside the app and so cannot call `revalidatePath` at all.
+
+`/shop` is ISR (5 minutes) like the posts and lists the whole Fourthwall catalog on one page: reading `?page=`
+made it render on every request (about 1.4 s to first byte). If Fourthwall fails during a refresh the page throws,
+so the last good copy stays online. `HIDDEN_PRODUCT_SLUGS` in [lib/fourthwall.ts](lib/fourthwall.ts) keeps
+products the owner chose off the site while they stay on Fourthwall.
 
 `SITE_URL` resolution order ([lib/site.ts](lib/site.ts)): `NEXT_PUBLIC_SITE_URL` → Vercel's
 `VERCEL_PROJECT_PRODUCTION_URL` → localhost. It is build-time only, deliberately not a DB setting. Whatever the
@@ -181,6 +189,27 @@ is hidden entirely. `faq` adds a separate FAQPage block. `generateStaticParams` 
 
 [PrintButton.tsx](components/PrintButton.tsx) prints only the pattern card by cloning it into a hidden iframe
 with the site stylesheets — ads and chrome never reach paper.
+
+The free-pattern layout is the same for every post with a `pattern`. [PatternCard](components/PatternCard.tsx)
+runs top to bottom:
+
+- a cover thumbnail and the title;
+- skill, time, size, yarn, hook and gauge;
+- materials, then abbreviations;
+- links to each part;
+- the instructions, through `renderPattern()` in lib/markdown.ts.
+
+`renderPattern()` gives each `### ` part an anchor and turns a trailing `*(36 sts)*` into a `.st-count` badge.
+List rounds look the same as paragraph rounds. After the card come the ad, the FAQ, then the printable-PDF offer.
+
+Paid previews keep the offer first. They also get [PdfAtAGlance](components/PdfAtAGlance.tsx) under the buy
+buttons:
+
+- the live Fourthwall price;
+- the page count the article itself states (`pdfPageCount()`, null when it is absent or ambiguous);
+- the post's fields.
+
+A fact that is not known is left out, never guessed.
 
 Reading-experience pieces: the table of contents is a compact row of wrapping pills rather than a tall boxed
 list, and [Lightbox.tsx](components/Lightbox.tsx) lets a reader tap a step photo to see it full size. The
@@ -306,7 +335,7 @@ Layout rules worth knowing before editing:
 - `.post-grid` is 1 column under 360px, 2 up to 1023px, then 3. `CARD_SIZES` in
   [PostCard.tsx](components/PostCard.tsx) mirrors those breakpoints and must be changed with them.
 - `.figure img` uses `width: auto; max-width: 100%; max-height: min(80svh, 820px)` so a tutorial photo is
-  scaled to fit but **never cropped or stretched** — stitch detail has to stay readable. Print removes the cap.
+  scaled to fit but **never cropped or stretched** — stitch detail has to stay readable. Print caps it at 11 cm (a third of a page) so a photo never fills a sheet.
 - Hover effects are inside `@media (hover: hover)` so they never fire on a tap.
 - Touch targets (nav, pills, pagination, TOC, FAQ summaries) are kept at 38–44px minimum.
 

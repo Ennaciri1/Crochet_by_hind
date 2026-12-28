@@ -122,6 +122,59 @@ export function renderMarkdown(markdown: string): string {
   return stripScripts(marked.parse(markdown ?? "", { async: false }) as string);
 }
 
+/**
+ * Pattern instructions (the pattern card). Same Markdown and the same
+ * sanitising as renderMarkdown, plus two things that make a long pattern easy
+ * to follow on a phone and on paper:
+ * - "### Head" sub-headings get an id, so the card can list its parts;
+ * - a stitch count written last on a round, like "*(36 sts)*", becomes a
+ *   count badge. Only counts that start with a number are touched, so other
+ *   italic text stays as it was.
+ */
+export function renderPattern(markdown: string): string {
+  return renderMarkdown(markdown)
+    // The id is built from the visible text (entities decoded), so it matches getPatternSections().
+    .replace(/<h3>([\s\S]*?)<\/h3>/g, (_, inner: string) => {
+      const text = inner.replace(/<[^>]+>/g, "").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+      return `<h3 id="${patternSectionId(text)}">${inner}</h3>`;
+    })
+    .replace(/<em>(\(\d[^<()]{0,40}\))<\/em>(?=\s*<\/(?:p|li)>)/g, '<span class="st-count">$1</span>');
+}
+
+function patternSectionId(text: string) {
+  return `pattern-${slugify(text)}`;
+}
+
+/** The "### " parts of a pattern (Head, Body, Dress, Assembly…), for the card's jump links. */
+export function getPatternSections(markdown: string): TocItem[] {
+  return marked
+    .lexer(markdown ?? "")
+    .filter((t): t is Tokens.Heading => t.type === "heading" && (t as Tokens.Heading).depth === 3)
+    .map((t) => ({ id: patternSectionId(t.text), text: t.text.replace(/[*_`]/g, "") }));
+}
+
+const NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+  "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+
+/**
+ * How many pages the PDF has, as the article itself says it ("a 10-page
+ * printable PDF", "Seven A4 pages", "One digital PDF of 9 pages"). Null when
+ * the article does not say, or names different counts (a post presenting two
+ * PDFs of different lengths), so the page never guesses.
+ */
+export function pdfPageCount(markdown: string): number | null {
+  const counts = new Set<number>();
+  const pattern = new RegExp(
+    `\\b(\\d{1,2}|${NUMBER_WORDS.join("|")})(?:[- ](?:A4|US Letter|square|illustrated|printable|cheerful))?[- ]pages?\\b`,
+    "gi",
+  );
+  for (const m of (markdown ?? "").matchAll(pattern)) {
+    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : NUMBER_WORDS.indexOf(m[1].toLowerCase()) + 1;
+    if (n >= 2) counts.add(n);
+  }
+  return counts.size === 1 ? [...counts][0] : null;
+}
+
 /** Table of contents from "## " headings. */
 export function getToc(markdown: string): TocItem[] {
   const tokens = marked.lexer(markdown ?? "");

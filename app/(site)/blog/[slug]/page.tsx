@@ -9,6 +9,7 @@ import CoverImage from "@/components/CoverImage";
 import JsonLd from "@/components/JsonLd";
 import Lightbox from "@/components/Lightbox";
 import PatternCard from "@/components/PatternCard";
+import PdfAtAGlance from "@/components/PdfAtAGlance";
 import PinterestFollow from "@/components/PinterestFollow";
 import { PostGrid } from "@/components/PostCard";
 import PostCommunity, { CommunityActions, CommunityDiscussion } from "@/components/PostCommunity";
@@ -16,7 +17,7 @@ import SubscribeForm from "@/components/SubscribeForm";
 import YarnBall from "@/components/YarnBall";
 import { getCategory, yarnVars } from "@/lib/categories";
 import { findFourthwallProduct, isFourthwallProductUrl, shopLinksInContent } from "@/lib/fourthwall";
-import { getToc, markdownToText, readingTime, renderArticleWithBreak } from "@/lib/markdown";
+import { getToc, markdownToText, pdfPageCount, readingTime, renderArticleWithBreak } from "@/lib/markdown";
 import { getAllPublishedSlugs, getPostBySlug, getRelatedPosts } from "@/lib/posts";
 import { retiredPostTarget } from "@/lib/redirects";
 import { authorSchema, organizationSchema, toIsoDuration } from "@/lib/schema";
@@ -88,6 +89,14 @@ export default async function PostPage({ params }: Props) {
     : (shopLinksInContent(post.content)[0] ?? "");
   const shopProduct = shopUrl ? await findFourthwallProduct(shopUrl) : null;
   const buyLabel = `Buy the PDF${shopProduct?.price ? ` · ${shopProduct.price.replace(/ USD$/, "")}` : ""}`;
+  // The price at the top covers every PDF the article presents: the book sleeve post
+  // offers two designs at different prices, so it says "From $3.00 USD · 2 PDFs".
+  const linkedPrices = (await Promise.all(shopLinksInContent(post.content).map(findFourthwallProduct)))
+    .flatMap((p) => (p?.priceValue != null ? [p.priceValue] : []));
+  const glancePrice =
+    linkedPrices.length > 1
+      ? `From ${new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Math.min(...linkedPrices))} USD · ${linkedPrices.length} PDFs`
+      : (shopProduct?.price ?? null);
   const sellsPdf = hasProductListing || Boolean(shopUrl);
   const toc = getToc(post.content);
   const { first, second } = renderArticleWithBreak(post.content);
@@ -174,6 +183,61 @@ export default async function PostPage({ params }: Props) {
         dateModified: modified,
       }
     : null;
+
+  // ----- Blocks whose order depends on the kind of post (see below) -----
+  // The PDF offer appears only when this article has a PDF to buy.
+  const pdfOffer = sellsPdf ? (
+    <aside className="etsy-box">
+      <YarnBall color="var(--yarn-peach)" size={72} />
+      <div>
+        <h2>{hasPattern ? "Prefer an ad-free printable PDF?" : "Looking for the complete pattern?"}</h2>
+        <p>
+          {hasPattern
+            ? "The complete instructions are free above. The PDF is an ad-free printable copy to use away from the screen."
+            : "This article is a project preview. The complete stitch instructions are a digital PDF pattern: you download the written pattern, not a finished crochet item."}{" "}
+          <Link href="/blog/how-crochet-pdf-patterns-work">How PDF patterns work</Link>
+        </p>
+      </div>
+      <div className="etsy-box-actions">
+        {shopUrl ? (
+          <a className="btn btn-primary" href={shopUrl} target="_blank" rel="noopener">
+            {buyLabel}
+          </a>
+        ) : (
+          <a className="btn btn-primary" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
+            View the PDF on Etsy
+          </a>
+        )}
+        {shopUrl && hasProductListing && (
+          <a href={post.etsy_url} target="_blank" rel="noopener noreferrer">
+            Also on Etsy
+          </a>
+        )}
+      </div>
+    </aside>
+  ) : null;
+  const displayAd = adClient ? (
+    <AdSlot
+      format="display"
+      client={adClient}
+      slotDisplay={site.adsenseSlotDisplay}
+      slotInArticle={site.adsenseSlotInArticle}
+    />
+  ) : null;
+  const faqSection =
+    post.faq.length > 0 ? (
+      <section className="faq" aria-labelledby="faq">
+        <h2 id="faq">Frequently asked questions</h2>
+        {post.faq.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <div>
+              <p>{f.a}</p>
+            </div>
+          </details>
+        ))}
+      </section>
+    ) : null;
 
   return (
     <>
@@ -274,6 +338,16 @@ export default async function PostPage({ params }: Props) {
         </a>
       </div>
 
+      {/* Paid previews: price, pages, skill, size, yarn and hook before anything else. */}
+      {!hasPattern && sellsPdf && (
+        <PdfAtAGlance
+          post={post}
+          price={glancePrice}
+          pages={pdfPageCount(post.content)}
+          etsyUrl={hasProductListing ? post.etsy_url : null}
+        />
+      )}
+
       <CommunityActions />
 
       {/* On a wide screen this becomes two columns: the article and a sticky
@@ -324,62 +398,22 @@ export default async function PostPage({ params }: Props) {
         {/* 6. Pattern card (hidden for tutorials without instructions) */}
         {hasPattern && <PatternCard post={post} />}
 
-        {/* 7. Link to the matching PDF only when this article has one. */}
-        {sellsPdf && (
-          <aside className="etsy-box">
-            <YarnBall color="var(--yarn-peach)" size={72} />
-            <div>
-              <h2>{hasPattern ? "Prefer a printable copy?" : "Looking for the complete pattern?"}</h2>
-              <p>
-                {hasPattern
-                  ? "The complete instructions are free above. The PDF is a printable copy to use away from the screen."
-                  : "This article is a project preview. The complete stitch instructions are a digital PDF pattern: you download the written pattern, not a finished crochet item."}{" "}
-                <Link href="/blog/how-crochet-pdf-patterns-work">How PDF patterns work</Link>
-              </p>
-            </div>
-            <div className="etsy-box-actions">
-              {shopUrl ? (
-                <a className="btn btn-primary" href={shopUrl} target="_blank" rel="noopener">
-                  {buyLabel}
-                </a>
-              ) : (
-                <a className="btn btn-primary" href={post.etsy_url} target="_blank" rel="noopener noreferrer">
-                  View the PDF on Etsy
-                </a>
-              )}
-              {shopUrl && hasProductListing && (
-                <a href={post.etsy_url} target="_blank" rel="noopener noreferrer">
-                  Also on Etsy
-                </a>
-              )}
-            </div>
-          </aside>
-        )}
-
-        <PinterestFollow url={site.pinterest} />
-
-        {adClient && (
-          <AdSlot
-            format="display"
-            client={adClient}
-            slotDisplay={site.adsenseSlotDisplay}
-            slotInArticle={site.adsenseSlotInArticle}
-          />
-        )}
-
-        {/* 8. FAQ accordion */}
-        {post.faq.length > 0 && (
-          <section className="faq" aria-labelledby="faq">
-            <h2 id="faq">Frequently asked questions</h2>
-            {post.faq.map((f) => (
-              <details key={f.q}>
-                <summary>{f.q}</summary>
-                <div>
-                  <p>{f.a}</p>
-                </div>
-              </details>
-            ))}
-          </section>
+        {/* A free pattern reads: card, FAQ, then the ad-free printable PDF.
+            A paid preview keeps its "get the PDF" box first. */}
+        {hasPattern ? (
+          <>
+            {displayAd}
+            {faqSection}
+            {pdfOffer}
+            <PinterestFollow url={site.pinterest} />
+          </>
+        ) : (
+          <>
+            {pdfOffer}
+            <PinterestFollow url={site.pinterest} />
+            {displayAd}
+            {faqSection}
+          </>
         )}
         <CommunityDiscussion />
         </div>

@@ -812,6 +812,9 @@ textarea:focus { border-color: var(--accent); }
   /* A long yarn name or URL must not widen the page. */
   overflow-wrap: break-word;
 }
+/* A bare URL is one long word: let it break, or it sets the minimum width of the
+   whole article column and pushes a phone page sideways. */
+.prose a { overflow-wrap: anywhere; }
 .prose > :first-child { margin-top: 0; }
 .prose h2 { margin-top: 2em; margin-bottom: 0.5em; }
 .prose h3 { margin-top: 1.6em; margin-bottom: 0.4em; }
@@ -1041,6 +1044,82 @@ textarea:focus { border-color: var(--accent); }
   color: var(--accent);
 }
 .pattern-steps em { color: var(--ink-soft); font-style: normal; font-size: 0.93em; }
+/* Rounds written as a list ("- **Rnd 1:** …") read exactly like paragraph rounds. */
+.pattern-steps ul,
+.pattern-steps ol { list-style: none; padding-left: 0; margin: 0 0 0.8rem; }
+.pattern-steps li { padding: 0.55rem 0 0.55rem 0.1rem; margin: 0; border-bottom: 1px solid var(--line); }
+.pattern-steps li:last-child { border-bottom: 0; }
+.pattern-steps li p { padding: 0; border: 0; }
+/* Numbered steps (assembly, finishing) get a round number badge. */
+.pattern-steps ol { counter-reset: step; }
+.pattern-steps ol > li { position: relative; padding-left: 2.2rem; counter-increment: step; }
+.pattern-steps ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0.1rem;
+  top: 0.5rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--t, var(--tint-rose));
+  color: var(--accent);
+  font: 700 0.8rem/1.55rem var(--font-head);
+  text-align: center;
+}
+.pattern-steps h3 { scroll-margin-top: 1rem; }
+/* The stitch count at the end of a round: easy to check at a glance. */
+.st-count {
+  display: inline-block;
+  margin-left: 0.3rem;
+  padding: 0.02rem 0.5rem;
+  border-radius: 99px;
+  background: var(--t, var(--tint-rose));
+  color: var(--ink);
+  font: 600 0.78rem/1.5 var(--font-head);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* The project photo at the head of the card (it prints too). */
+.pattern-thumb {
+  position: relative;
+  flex: none;
+  width: 64px;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.pattern-thumb img { object-fit: cover; }
+/* Jump links to each part of a long pattern (head, body, dress…). */
+.pattern-nav { margin: 0 0 0.6rem; }
+.pattern-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0; margin: 0; }
+.pattern-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 99px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: 0.8rem var(--font-head);
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .pattern-nav a:hover { color: var(--accent); }
+}
+
+/* Paid previews: price, pages, skill, size, yarn and hook near the top. */
+.pdf-glance { margin: 0 auto 1.75rem; }
+.pdf-glance h2 {
+  font-family: var(--font-head);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+.pdf-glance .pattern-facts { margin: 0; }
 .pattern-copyright { margin-top: 1.4rem; font-size: 0.83rem; color: var(--muted); font-family: var(--font-head); }
 
 /* ---------- Etsy box ---------- */
@@ -1520,5 +1599,24 @@ textarea:focus { border-color: var(--accent); }
   .breadcrumbs { display: none !important; }
   body { font-size: 11pt; }
   a { color: inherit; text-decoration: none; }
-  .figure img { max-height: none; }
+  /* About a third of an A4 / Letter page: stitch detail stays readable, and a
+     photo no longer fills a whole sheet (or leaves one half empty before it). */
+  .figure img { max-height: 11cm; }
+  /* Paper: no reader extras, no tinted panels, and a round never split across two pages. */
+  .post-aside,
+  .community-actions-wrap,
+  .lightbox,
+  .skip-link { display: none !important; }
+  .pattern-card { box-shadow: none; border: 1px solid #bbb; }
+  .pattern-card::before { display: none; }
+  .pattern-facts div,
+  .st-count { background: none; border: 1px solid #bbb; }
+  .pattern-steps p,
+  .pattern-steps li,
+  .pattern-facts div,
+  .abbr-list div,
+  .figure { break-inside: avoid; }
+  .pattern-card h3 { break-after: avoid; }
+  .pattern-thumb { width: 28mm; }
+  .pattern-copyright { color: #333; }
 }
