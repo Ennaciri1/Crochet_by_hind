@@ -25,9 +25,35 @@ export function organizationSchema(site: SiteSettings) {
   };
 }
 
-/** The author of every post: links to the About page, which introduces her. */
+/** The author of every post: links to the About page, which introduces her. The "@id" is the
+ * same as the Person on the About page, so Google reads every byline as one person. */
 export function authorSchema(site: SiteSettings) {
-  return { "@type": "Person", name: site.author, url: absoluteUrl("/about") };
+  return { "@type": "Person", "@id": absoluteUrl("/about#person"), name: site.author, url: absoluteUrl("/about") };
+}
+
+/**
+ * The About page as a ProfilePage (Google's markup for a creator's profile), describing the
+ * designer: her name, the short bio from /admin → Settings, her photo from the page itself and
+ * her public profiles. Only what the page already shows; nothing is added here that a reader
+ * cannot see. `photo` is the first picture in the About text, if any.
+ */
+export function profilePageSchema(site: SiteSettings, photo: string | null) {
+  const sameAs = [site.instagram, site.pinterest, site.facebook].filter(
+    (url) => url && !/^https:\/\/www\.(pinterest|instagram|facebook)\.com\/?$/.test(url),
+  );
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl("/about"),
+    mainEntity: {
+      ...authorSchema(site),
+      ...(site.bio ? { description: site.bio } : {}),
+      ...(photo ? { image: photo } : {}),
+      ...(sameAs.length ? { sameAs } : {}),
+      worksFor: { "@id": absoluteUrl("/#organization") },
+    },
+    publisher: organizationSchema(site),
+  };
 }
 
 /**

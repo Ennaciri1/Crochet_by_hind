@@ -3,8 +3,31 @@ import { BARE_HOST, WWW_HOST } from "./lib/domain";
 import { supabaseImageHost } from "./lib/images";
 
 const nextConfig: NextConfig = {
-  // The bulk importer posts batches of rows; a long pattern easily passes the 1 MB default.
-  experimental: { serverActions: { bodySizeLimit: "8mb" } },
+  experimental: {
+    // The bulk importer posts batches of rows; a long pattern easily passes the 1 MB default.
+    serverActions: { bodySizeLimit: "8mb" },
+    // The stylesheet (about 10 KB compressed) arrives inside the HTML instead of as a second,
+    // render-blocking download. Measured 2026-12-29: when that download was slow, Google's
+    // AdSense script ran before the styles were applied, read the unstyled page, and Chrome
+    // then recorded a layout shift of 0.6–0.7 on the home page (CLS "poor" is above 0.25).
+    // Inline styles make that impossible and save a round trip for first-time visitors, who
+    // are nearly everyone arriving from Google or Pinterest. Production builds only.
+    inlineCss: true,
+  },
+  // Two harmless hardening headers: browsers must not guess a file's type, and other sites
+  // receive only the domain, never the full address, of the page a visitor came from.
+  // No X-Frame-Options on purpose: AdSense previews the site inside an iframe.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
+      },
+    ];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // 75 for photos, 85 for cover images. Any other value is coerced by Next,

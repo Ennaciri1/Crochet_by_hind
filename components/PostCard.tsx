@@ -11,7 +11,7 @@ import type { PostSummary } from "@/lib/types";
  */
 const CARD_SIZES = "(max-width: 359px) 92vw, (max-width: 1023px) 47vw, 380px";
 
-export default async function PostCard({ post, priority = false }: { post: PostSummary; priority?: boolean }) {
+export default async function PostCard({ post, loadFirst }: { post: PostSummary; loadFirst?: "main" | "eager" }) {
   const category = await getCategory(post.category);
   return (
     <article className="card">
@@ -22,7 +22,7 @@ export default async function PostCard({ post, priority = false }: { post: PostS
             alt={post.cover_alt || post.title}
             sizes={CARD_SIZES}
             quality={QUALITY_PHOTO}
-            priority={priority}
+            loadFirst={loadFirst}
           />
         </div>
         <div className="card-body">
@@ -39,13 +39,17 @@ export default async function PostCard({ post, priority = false }: { post: PostS
   );
 }
 
+/**
+ * `eager` is how many card photos load at once instead of lazily. On a listing page the
+ * first card is usually the largest thing on screen, so it is also fetched first. Pass 0
+ * when the grid sits below the fold (home sections, "related posts" under an article).
+ */
 export function PostGrid({ posts, eager = 2 }: { posts: PostSummary[]; eager?: number }) {
   return (
     <ul className="post-grid">
       {posts.map((post, i) => (
         <li key={post.id}>
-          {/* The first two cards are usually above the fold, so they load eagerly. */}
-          <PostCard post={post} priority={i < eager} />
+          <PostCard post={post} loadFirst={i === 0 && eager > 0 ? "main" : i < eager ? "eager" : undefined} />
         </li>
       ))}
     </ul>

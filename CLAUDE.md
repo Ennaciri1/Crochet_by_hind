@@ -19,6 +19,7 @@ npm run build                # production build
 npm run lint                 # tsc --noEmit  (this is a TYPECHECK — there is no ESLint in this project)
 npm run import:posts         # CLI bulk import, reads import/posts.json; add -- --apply to write
 npm run backfill:image-sizes # add "#w=&h=" size hints to photos already in posts; add -- --apply
+node scripts/lab-vitals.mjs  # lab speed + layout in headless Chrome: LCP, CLS, TBT, sideways scroll, tap targets
 ```
 
 `next dev` writes an `AGENTS.md` at the root (Next's own agent rules) and rewrites it whenever it is
@@ -145,8 +146,12 @@ served a correct canonical before this: first `http://localhost:3000`, then a ba
 dependency-free because **next.config.ts imports it** for the Supabase remote-pattern host.
 
 - Covers and cards use `<Image>` via [CoverImage](components/CoverImage.tsx), inside a parent that owns the
-  aspect ratio, so there is no layout shift. `PostGrid`'s `eager` (default 2) is how many card photos are
-  preloaded; the home page passes 0 because its hero photo is the one that must win the first screen.
+  aspect ratio, so there is no layout shift. Its `loadFirst="main"` (post cover, home hero) means
+  `fetchPriority="high"` + eager; `"eager"` loads at once without jumping the queue. `PostGrid`'s `eager`
+  (default 2) gives the first card "main" and the second "eager"; grids below the fold (home sections,
+  related posts under an article) pass 0. Don't go back to `priority`/`preload`: it wrote a
+  `<link rel="preload">` per image, so every post preloaded two related-post cards from the bottom of the page
+  alongside its cover, and Next 16 deprecates it in favour of `fetchPriority`.
 - Body photos are plain Markdown and cannot use `<Image>`, so the `image` renderer in
   [lib/markdown.ts](lib/markdown.ts) hand-builds the same `/_next/image?url=…&w=…&q=…` URLs plus a `srcset`.
   Before this, a step photo served its Supabase original — 3.2 MB of PNG on a phone.
@@ -330,14 +335,26 @@ widths (`--wrap` 1180px, `--read` 760px). The palette is fresh cotton colours: w
 themselves with `var(--c)`. That's the mechanism behind per-category theming — use it instead of adding color
 classes. Fonts are self-hosted via `next/font` (Source Serif 4 body, Bricolage Grotesque headings).
 
+**The stylesheet is inlined** (`experimental.inlineCss` in next.config.ts, production builds only): it arrives
+inside the HTML instead of as a render-blocking download. Measured 2026-12-29: when that download was slow, the
+async AdSense script ran against the unstyled page and Chrome recorded a layout shift of 0.6–0.7 on the home page
+(CLS "poor"); blocking AdSense or inlining the CSS removed it. Phone first paint also came about 0.35 s earlier in
+the lab. Cost: about 9 KB more brotli per HTML page (the CSS is also repeated in the RSC payload). Before turning it
+off, reproduce with a delayed stylesheet and AdSense on.
+
 Layout rules worth knowing before editing:
 
 - `.post-grid` is 1 column under 360px, 2 up to 1023px, then 3. `CARD_SIZES` in
   [PostCard.tsx](components/PostCard.tsx) mirrors those breakpoints and must be changed with them.
 - `.figure img` uses `width: auto; max-width: 100%; max-height: min(80svh, 820px)` so a tutorial photo is
   scaled to fit but **never cropped or stretched** — stitch detail has to stay readable. Print caps it at 11 cm (a third of a page) so a photo never fills a sheet.
+- `.post-layout > .read` has `width: 100%`. With its auto margins a grid item sizes to its content, so a wide
+  `.prose table` (cardigan sizes, US/UK terms) pushed the whole article past a 360 px screen; now the table
+  scrolls inside itself.
 - Hover effects are inside `@media (hover: hover)` so they never fire on a tap.
-- Touch targets (nav, pills, pagination, TOC, FAQ summaries) are kept at 38–44px minimum.
+- Touch targets (nav, pills, pagination, TOC, FAQ summaries) are kept at 38–44px minimum; a link standing alone
+  (author bio "More about me", "See the price on Etsy") gets `inline-block` + padding to reach 24 px.
+  `node scripts/lab-vitals.mjs --pages all --layout-only` checks every page at 360/768/1280 px.
 
 ## Brand assets
 

@@ -204,3 +204,18 @@ Person `author` in the JSON-LD.
 
 Not changed on purpose: titles rewritten on 12-12 / 12-13 (strawberry, hexagon, sunflower, book sleeve) — about ten
 days of data is too little to judge them. Re-check in mid-January with the same 90-day filters.
+
+## 2026-12-29 — New 7-phase brief, Phase 1 (technical) done locally
+
+Full French report: [AUDIT_2026-12-29_PHASE1.md](AUDIT_2026-12-29_PHASE1.md). Branch `seo/technical-audit-dec-2026`
+(on top of the Phase 2 branch, which sits on PR #19), not pushed.
+
+- Live `seo:check`: 2 errors, dateModified before datePublished on /blog and /blog/yarn-weight-chart (PR #19 fixes;
+  every scheduled post hits it until then). Local build: 0 errors.
+- Home page CLS 0.6–0.7 whenever the stylesheet loads slowly: AdSense ran on the unstyled page. Fixed with
+  `experimental.inlineCss`. Lab method and numbers in the report; `scripts/lab-vitals.mjs` reproduces them.
+- Post pages preloaded two related-post cards: now only the cover, with fetchPriority high.
+- Sideways scroll at 360 px on the cardigan layout and US/UK terms posts (wide tables): fixed in CSS.
+- About page: ProfilePage + Person JSON-LD, same `@id` as the post author.
+- Not done on purpose: size hints for 19 body photos in 3 posts (the DB trigger would bump "Updated").
+- Search Console not read (three Chrome browsers connected); PageSpeed API over quota again.

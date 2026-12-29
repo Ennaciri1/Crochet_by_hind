@@ -22,7 +22,7 @@ export default function Header({
       <div className="wrap">
         <Link href="/" className="logo">
           {/* alt="" on purpose: the site name next to it already says this. */}
-          <Image src="/logo.png" alt="" width={48} height={48} className="logo-mark" priority />
+          <Image src="/logo.png" alt="" width={48} height={48} className="logo-mark" loading="eager" />
           {siteName}
         </Link>
         <nav className="main-nav" aria-label="Main">

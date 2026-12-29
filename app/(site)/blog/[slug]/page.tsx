@@ -308,7 +308,7 @@ export default async function PostPage({ params }: Props) {
             src={post.cover_url}
             alt={post.cover_alt || post.title}
             sizes="(max-width: 760px) 100vw, 520px"
-            priority
+            loadFirst="main"
           />
         </div>
       )}
@@ -431,7 +431,8 @@ export default async function PostPage({ params }: Props) {
         <section className="related" aria-labelledby="related-title">
           <hr className="stitch" />
           <h2 id="related-title">More {category?.name.toLowerCase() ?? "patterns"} you’ll love</h2>
-          <PostGrid posts={related} />
+          {/* Below the article, so the cards load lazily instead of competing with the cover. */}
+          <PostGrid posts={related} eager={0} />
         </section>
       )}
 
