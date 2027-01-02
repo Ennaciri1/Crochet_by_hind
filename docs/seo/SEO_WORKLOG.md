@@ -138,3 +138,69 @@ Applied live with `scripts/seo-gnome-and-hook-chart.mjs`:
 
 Titles changed on 12-12 and 12-13 were left alone so Google can measure them first.
 Next: request indexing (URL Inspection) for the 8 posts above, now that they are improved.
+
+## 2026-12-23 — AdSense "Low value content" again: fresh audit, four free tutorials scheduled
+
+The owner pasted the same AdSense verdict (authentic value, ongoing curation, genuine user interest) and asked for
+the site to be upgraded further.
+
+Measured today:
+
+- Production crawl (`seo:check` on the live sitemap): 49 pages, 0 errors, 0 warnings. Nothing technical is wrong.
+- Search Console, 28 days: 55 clicks, 1.42K impressions, average position 14.6 (it was 29 clicks on 2026-12-13).
+  Top pages: game controller (19 clicks), the retired Scandinavian gnome URL (7, redirects to the door hanger), spiral
+  tree ornament (7), cardigan layout (4), home (4).
+- 36 published posts: about 17 are previews that sell a PDF, 8 are full free patterns, the rest tutorials and
+  round-ups. 28 of 36 link to Etsy or Fourthwall. The next scheduled posts were all PDF previews (headband 29/12,
+  Mochi bunny 5/1, String of Hearts 12/1), which would have pushed the mix further toward sales pages.
+
+Done (all scheduled in the database, nothing to merge for them to appear):
+
+| Date (13:00 UTC) | Post | Pictures |
+| --- | --- | --- |
+| Fri 26 Dec | /blog/yarn-weight-chart | weight chart (cover), how to read a yarn label |
+| Fri 2 Jan | /blog/how-to-block-granny-squares | pin order on a grid (cover), wet / spray / steam |
+| Fri 9 Jan | /blog/common-crochet-mistakes | 8 mistakes (cover), where the first and last stitch go |
+| Fri 16 Jan | /blog/amigurumi-for-beginners | ball shaping in 11 rounds (cover), spiral rounds and right side |
+
+- Texts: `content/seo-drafts/<slug>.md`. Pictures: `scripts/visual-guides/make-free-tutorials.mjs` →
+  `content/visual-guides/*.png`. Scheduling: `scripts/schedule-free-tutorials.mjs` (dry run by default; it refuses
+  a link to a post that will not be public yet by that date).
+- Each post links only to posts that are already live or go live earlier. With the Tuesday previews this gives
+  two posts a week through 16 January, four free and three paid.
+
+Still to do:
+
+- After each Friday post is live, link to it from older posts (yarn chart from the hook chart and the beginner
+  projects post; blocking from the join and layout guides; mistakes and amigurumi from the beginner and bunny posts).
+- Owner: do not request an AdSense review before about 1 February 2027. The two tests that only time moves
+  ("consistent presence", "user interest") need the January posts indexed and clicks still rising.
+- Owner: real photos of her own crocheted pieces are still the biggest missing piece; most post images are AI.
+
+## 2026-12-23 (later) — On-page pass from Search Console, internal links, author byline
+
+Search Console, 90 days: 70 clicks, 1.75K impressions, average position 14.2; 51 pages indexed, 14 not;
+Product snippets and Merchant listings 1 valid, 0 invalid; Core Web Vitals "not enough data". Desktop reading of
+the sunflower post in Chrome: LCP 2.1 s (the cover image), CLS 0.
+
+Applied live with `scripts/seo-pass-2026-12-23.mjs` (safe to run twice; skips text edited in /admin):
+
+| Post | Change | Search Console reason |
+| --- | --- | --- |
+| granny-square-cardigan-layout | Width chart for child 2–10 and women XS–1X (Craft Yarn Council chest sizes, 4/5/6-in squares), worked kids' size 8 example (50 squares), FAQ "size 8" | "how many granny squares for a size 8 kids cardigan" at position 5; "how many granny squares for a cardigan" 10–11 |
+| floppy-ear-bunny-crochet-pattern | SEO title/description say "free" and "PDF"; FAQ "really free?" | "free floppy bunny crochet pattern pdf" at position 8, 15 impressions |
+| how-to-join-granny-squares | Description and intro say "crochet squares" | "how to join crochet squares" at position 8, 0 clicks |
+| crochet-game-controller-pattern | FAQ: no free version, points to the free bunny | top query "crochet game controller pattern free" |
+| three-flat-cat-bookmarks-crochet-pattern | SEO title "Crochet by Hind" → "Crochet by Henouda" | brand rule |
+
+Internal links added (sentence + link): gingerbread → floppy bunny; motorcycle keychain → game controller and heart
+keychains; jack-o'-lantern top → bucket hat; mosaic stocking → gnome door hanger; bookmark bundle → cat bookmarks;
+Valentine bear → heart keychains; mesh hat ↔ bucket hat; strawberry plush → floppy bunny. Before this, seven posts had
+no link from any other post (gnome door hanger, mesh hat, pocket dragon, cat bookmarks, baby booties, jack-o'-lantern
+top, heart keychains); pocket dragon and baby booties still have none.
+
+Code (branch `seo/tutorials-and-onpage-dec-2026`): the post byline links to /about with `rel="author"`, matching the
+Person `author` in the JSON-LD.
+
+Not changed on purpose: titles rewritten on 12-12 / 12-13 (strawberry, hexagon, sunflower, book sleeve) — about ten
+days of data is too little to judge them. Re-check in mid-January with the same 90-day filters.

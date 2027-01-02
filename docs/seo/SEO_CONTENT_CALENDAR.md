@@ -24,17 +24,17 @@ before a peak so the page is indexed in time.
 | 15 Dec | 5 | how-crochet-pdf-patterns-work | crochet pdf patterns | Ready | P2 |
 | 22 Dec | 6 | scandinavian-christmas-gnome-crochet-pattern | christmas gnome crochet pattern | Needs owner (republish) | P1 |
 | 22 Dec | 7 | crochet-for-absolute-beginners | how to crochet for beginners | Needs owner (finish draft, photos) | P1 |
-| 29 Dec | 8 | yarn-weight-chart | yarn weight chart | Writable | P2 |
+| 29 Dec | 8 | yarn-weight-chart | yarn weight chart | Scheduled 26 Dec | P2 |
 | 29 Dec | 9 | crochet-abbreviations-us-uk | crochet abbreviations | Writable (finish draft) | P2 |
 | 5 Jan | 10 | how-to-crochet-a-magic-ring | magic ring crochet for beginners | Needs owner (step photos) | P1 |
-| 5 Jan | 11 | how-to-block-granny-squares | how to block granny squares | Writable | P2 |
+| 5 Jan | 11 | how-to-block-granny-squares | how to block granny squares | Scheduled 2 Jan | P2 |
 | 5 Jan | 12 | easy-crochet-heart-pattern | crochet heart pattern | Needs owner (pattern) | P1 |
 | 12 Jan | 13 | crochet-ribbing-back-loop | crochet ribbing | Writable | P2 |
 | 12 Jan | 14 | valentines-day-crochet-ideas | valentine crochet ideas | Writable | P1 |
 | 12 Jan | 15 | crochet-heart-garland-pattern | crochet heart garland | Needs owner (pattern) | P2 |
 | 19 Jan | 16 | how-to-crochet-a-granny-square | how to crochet a granny square | Needs owner (step photos) | P1 |
-| 19 Jan | 17 | common-crochet-mistakes | common crochet mistakes | Writable | P2 |
-| 26 Jan | 18 | amigurumi-for-beginners | amigurumi for beginners | Writable | P1 |
+| 19 Jan | 17 | common-crochet-mistakes | common crochet mistakes | Scheduled 9 Jan | P2 |
+| 26 Jan | 18 | amigurumi-for-beginners | amigurumi for beginners | Scheduled 16 Jan | P1 |
 | 26 Jan | 19 | crochet-heart-granny-square | crochet heart granny square | Needs owner (pattern) | P2 |
 | 2 Feb | 20 | easter-crochet-patterns | easter crochet patterns | Writable | P1 |
 | 2 Feb | 21 | sunflower-granny-square-pattern | sunflower granny square pattern free | Needs owner (OK to reuse the free square) | P2 |

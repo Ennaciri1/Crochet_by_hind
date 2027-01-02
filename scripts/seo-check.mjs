@@ -9,7 +9,7 @@
  * It reads /sitemap.xml, opens every page in it and checks, for each one:
  *   - it answers 200 and its canonical link points at itself
  *   - one <h1>, a title of 30–65 characters and a description of 70–160
- *   - every structured-data block (JSON-LD) is valid JSON
+ *   - every structured-data block (JSON-LD) is valid JSON, with dateModified never before datePublished
  *   - every <img> has an alt attribute
  *   - every internal link works (links outside the sitemap are fetched once)
  * and across the whole site:
@@ -96,9 +96,16 @@ function inspect(path, html) {
   else if (toPath(canonical) !== path) add("error", path, `canonical points elsewhere: ${canonical}`);
   if (/noindex/.test(robots)) add("error", path, "listed in the sitemap but marked noindex");
   if (h1 !== 1) add("warn", path, `${h1} <h1> headings (expected 1)`);
+  // A dateModified earlier than datePublished is a contradiction Google reports
+  // (it happened to every post scheduled ahead). Nested items are checked too.
+  const datesInOrder = (node) => {
+    if (!node || typeof node !== "object") return true;
+    if (node.datePublished && node.dateModified && Date.parse(node.dateModified) < Date.parse(node.datePublished)) return false;
+    return Object.values(node).every(datesInOrder);
+  };
   for (const block of ld) {
     try {
-      JSON.parse(block);
+      if (!datesInOrder(JSON.parse(block))) add("error", path, "JSON-LD dateModified is earlier than datePublished");
     } catch {
       add("error", path, "invalid JSON-LD block");
     }

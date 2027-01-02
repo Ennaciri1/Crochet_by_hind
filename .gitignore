@@ -24,3 +24,6 @@ patterns/
 *.backup
 *.backup.gz
 db_cluster-*
+
+# Copies of post content taken before a script edits it (undo material, not source).
+/backups/

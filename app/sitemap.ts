@@ -4,6 +4,7 @@ import { parseImageMeta } from "@/lib/images";
 import { getFourthwallShopUrl } from "@/lib/fourthwall";
 import { getAllPublishedSlugs } from "@/lib/posts";
 import { absoluteUrl } from "@/lib/site";
+import { modifiedDate } from "@/lib/utils";
 
 /**
  * Built on every request instead of cached.
@@ -24,6 +25,7 @@ export const dynamic = "force-dynamic";
  * Each post lists its cover photo, so Google Images (a big source of visitors
  * for crochet) finds the photos even before it renders the page. Dates are the
  * real "last changed" dates: Google ignores lastmod when it is always "now".
+ * A scheduled post counts from its publish date, not the earlier day it was saved.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([getAllPublishedSlugs(), getCategories()]);
@@ -31,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Newest change overall, and per category (posts come newest first).
   const latest = (list: typeof posts) =>
     list.reduce<Date | undefined>((max, p) => {
-      const d = new Date(p.updated_at);
+      const d = new Date(modifiedDate(p));
       return !max || d > max ? d : max;
     }, undefined);
   const siteUpdated = latest(posts);
@@ -50,7 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
     ...posts.map((p) => ({
       url: absoluteUrl(`/blog/${p.slug}`),
-      lastModified: new Date(p.updated_at),
+      lastModified: new Date(modifiedDate(p)),
       changeFrequency: "monthly" as const,
       priority: 0.9,
       ...(p.cover_url ? { images: [absoluteUrl(parseImageMeta(p.cover_url).src)] } : {}),
