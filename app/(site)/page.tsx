@@ -106,7 +106,7 @@ export default async function HomePage() {
                     /* The card is never wider than 340px, so neither is the file. */
                     sizes="(max-width: 879px) 320px, 340px"
                     quality={QUALITY_COVER}
-                    priority
+                    loadFirst="main"
                   />
                 </div>
                 <div className="hero-feature-text">
